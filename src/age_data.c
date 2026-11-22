@@ -94,3 +94,21 @@ Chainon* remplir_liste(FILE* fichier, Chainon* liste){
     }
     return liste;
 }
+
+void menu_age_data(Chainon* liste){
+    printf("MODE AGE_DATA\n");
+    int choix_stats;
+    int verif;
+    do {
+        printf("1 - Statistiques par genre\n2 - Statistiques par type d'usager\n0 - Quiieter \n\nVotre choix : ");
+        verif = scanf("%d",&choix_stats);
+        if()
+        printf("Vous avez mal choisir\n");
+    }while(choix_stats < 0 || choix_stats > 2 || verif != 1);
+    if(choix_stats = 1){
+        exit(1);
+    }
+    
+}
+
+void afficher_age_data(Chainon* liste, int mode, int filtre);
