@@ -96,19 +96,58 @@ Chainon* remplir_liste(FILE* fichier, Chainon* liste){
 }
 
 void menu_age_data(Chainon* liste){
-    printf("MODE AGE_DATA\n");
     int choix_stats;
+    int choix_filtre;
     int verif;
     do {
-        printf("1 - Statistiques par genre\n2 - Statistiques par type d'usager\n0 - Quiieter \n\nVotre choix : ");
-        verif = scanf("%d",&choix_stats);
-        if()
-        printf("Vous avez mal choisir\n");
-    }while(choix_stats < 0 || choix_stats > 2 || verif != 1);
-    if(choix_stats = 1){
-        exit(1);
+        printf("\nMODE AGE_DATA\n");
+        printf("1 - Statistiques par genre\n");
+        printf("2 - Statistiques par type d'usager\n");
+        printf("0 - Quitter\n\n");
+        printf("Votre choix : ");
+        verif = scanf("%d", &choix_stats);
+        vide_buffer();
+        if(verif != 1 || choix_stats < 0 || choix_stats > 2){
+            printf("Vous avez mal choisi\n");
+        }
+    }while(verif != 1 || choix_stats < 0 || choix_stats > 2);
+    if(choix_stats == 1){
+        do {
+            printf("\nFILTRE PAR TYPE D'USAGER\n");
+            printf("1 - Tous les usagers\n");
+            printf("2 - Conducteurs uniquement\n");
+            printf("3 - Passagers uniquement\n");
+            printf("4 - Pietons uniquement\n");
+            printf("0 - Retour\n\n");
+            printf("Votre choix : ");
+            verif = scanf("%d", &choix_filtre);
+            vide_buffer();
+            if(verif != 1 || choix_filtre < 0 || choix_filtre > 4){
+                printf("Vous avez mal choisi\n");
+            }
+        }while(verif != 1 || choix_filtre < 0 || choix_filtre > 4);
+        if(choix_filtre != 0){
+            afficher_age_data(liste, 1, choix_filtre);
+        }
     }
-    
+    else if(choix_stats == 2){
+        do {
+            printf("\nFILTRE PAR GENRE\n");
+            printf("1 - Tous les genres\n");
+            printf("2 - Hommes uniquement\n");
+            printf("3 - Femmes uniquement\n");
+            printf("0 - Retour\n\n");
+            printf("Votre choix : ");
+            verif = scanf("%d", &choix_filtre);
+            vide_buffer();
+            if(verif != 1 || choix_filtre < 0 || choix_filtre > 3){
+                printf("Vous avez mal choisi\n");
+            }
+        }while(verif != 1 || choix_filtre < 0 || choix_filtre > 3);
+        if(choix_filtre != 0){
+            afficher_age_data(liste, 2, choix_filtre);
+        }
+    }
 }
 
 void afficher_age_data(Chainon* liste, int mode, int filtre);
