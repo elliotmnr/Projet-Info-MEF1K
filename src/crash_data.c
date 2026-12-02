@@ -84,7 +84,7 @@ Vehicule* inserer_vehicule(Ligne2* ligne, Vehicule* v){
 
 
 Accident* inserer_accident(Accident* a, Ligne2* ligne, long cle){ 
-    
+    //Il faudra sans doute rajouter un h*
     if(a==NULL){
         a = creer_accident(cle);
         a->vehicule = inserer_vehicule(ligne, a->vehicule);
@@ -102,7 +102,7 @@ Accident* inserer_accident(Accident* a, Ligne2* ligne, long cle){
     }
 }
 
-Accident* remplir_AVL (Accident* a, ){ // PROCHAIN TRUC A FAIRE
+Accident* remplir_AVL (Accident* a, FILE* fichier){ // PROCHAIN TRUC A FAIRE !
     int c;
     Ligne* ligne=malloc(sizeof(Ligne));
     if(ligne==NULL){
@@ -119,6 +119,7 @@ Accident* remplir_AVL (Accident* a, ){ // PROCHAIN TRUC A FAIRE
         long cle; 
         cle = ((ligne->annee)*100000000) + (ligne->id_collision);
         inserer(a,ligne,cle);
+        //Equilibrer l'AVL à chaque insertion (soit ici soit dans insertion soit via autre fonction
        
     }
 
@@ -127,7 +128,7 @@ Accident* remplir_AVL (Accident* a, ){ // PROCHAIN TRUC A FAIRE
 }
 
 
-Accident* rotation_droite (){
+Accident* rotation_droite (){ // A remettre au dessus de remplir_avl
     if(a==NULL || a->fd==NULL){
         return a;
     }
@@ -145,7 +146,7 @@ Accident* rotation_droite (){
 }
 
 
-Accident* rotation_gauche (Accident* a){
+Accident* rotation_gauche (Accident* a){ // A remettre au dessus de remplir_avl
     if(a==NULL || a->fd==NULL){
         return a;
     }
@@ -163,7 +164,7 @@ Accident* rotation_gauche (Accident* a){
 }
 
 
-Accident* equilibrage(Accident* a){
+Accident* equilibrage(Accident* a){//A remettre au dessus de remplir_avl (en dessous des rotations)
     if(a==NULL){
         return NULL;
     }
