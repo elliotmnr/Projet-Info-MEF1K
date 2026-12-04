@@ -1,5 +1,9 @@
 #include "mode_annee.h"
 #include "age_data.h"
+#include "crash_data.h"
+#include "vide_buffer.h"
+
+
 
 int main(int argc, char *argv[]){
     if(argc != 3){
@@ -17,14 +21,28 @@ int main(int argc, char *argv[]){
     // MODE YEAR DATA
     if(strcmp(argv[1], "YEAR_DATA") == 0){
         int annee;
-        annee = choix_annee();
+        int continuer = 1;
+        int verif = 0;
         Annee tab[20];
         initialisation_tab(tab);
         remplir_tableau(fichier, tab);
-        afficher_stats(tab, annee);
+        while(continuer == 1){
+            annee = choix_annee();
+            afficher_stats(tab, annee);
+            do{
+                printf("Voulez-vous observer une autre année ?\n1 : OUI\n0 : NON\n");
+                verif = scanf("%d", &continuer);
+                vide_buffer();
+                if(verif != 1 || (continuer !=1 && continuer != 0)){
+                    printf("Choix invalide !\n");
+                    continuer = -1;
+                }
+            }while(continuer != 0 && continuer != 1);
+            
+        }
     }
 
-
+/*
     // MODE AGE DATA
     else if(strcmp(argv[1], "AGE_DATA") == 0){
         Chainon* liste = NULL;
@@ -32,12 +50,48 @@ int main(int argc, char *argv[]){
         menu_age_data(liste);
         liberer_liste(liste);
     }
+*/
+
+    //MODE CRASH DATA
+    if(strcmp(argv[1], "CRASH_DATA") == 0){
+        
+        long cle;
+        short annee;
+        int id_collision;
+        int verif = 0;
+        int continuer = 1;
+        
+        Accident* a = NULL;
+        a = remplir_AVL(a, fichier);
+        if(a == NULL){
+            printf("Aucun accident dans le fichier :(\n");
+        }
+        else{
+            while(continuer == 1){
+                
+                annee = choix_annee(); //Utilisation d'une fonction de mode_annee.c
+                id_collision = choix_collision();
+
+                cle = (((long)annee)*100000000) + ((long)id_collision);
+
+                do{
+                    affichage_donnees_avl(a, cle);
+                    printf("Voulez-vous observer un autre accident ?\n1 : OUI\n0 : NON\n");
+                    verif = scanf("%d", &continuer);
+                    vide_buffer();
+                    if(verif != 1 || (continuer !=1 && continuer != 0)){
+                        printf("Choix invalide !\n");
+                        continuer = -1;
+                    }
+                }while(continuer != 0 && continuer != 1);
+
+            }
+        }
+    }
 
     // MODE INCONNU
     else {
         printf("Mode inconnu : %s\n", argv[1]);
-        fclose(fichier);
-        return 1;
     }
 
     fclose(fichier);
