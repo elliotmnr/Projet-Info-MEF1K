@@ -1,9 +1,21 @@
 #include "crash_data.h"
+#include "vide_buffer.h"
 
-void vide_buffer(){
-    while(getchar()!='\n'){
+
+int min2(int a, int b){
+    if(a<b){
+        return a;
     }
+    return b; 
 }
+
+int max2(int a, int b){
+    if(a>b){
+        return a;
+    }
+    return b; 
+}
+
 
 Accident* creer_accident(long c){
     Accident* nouveau=malloc(sizeof(Accident));
@@ -12,10 +24,6 @@ Accident* creer_accident(long c){
         exit(1);
     }
 
-    if(v==NULL){
-        printf("la liste chainee est null");
-        return NULL;
-    }
     nouveau->vehicule = NULL;
     nouveau->fg=NULL;
     nouveau->fd=NULL;
@@ -51,102 +59,27 @@ Victime* creer_victime(Ligne2* ligne){
     victime->genre = ligne->genre;
     victime->type = ligne->type;
 
-    return v;
+    return victime;
 }
 
-Victime* inserer_victime(Ligne2* ligne, Victime* victime){
-    if(victime == NULL){
-        victime = creer_victime(ligne);
-        return victime;
-    }
-    else{
-        victime->suivant = inserer_victime(ligne, victime->suivant);
-    }
-}
-
-Vehicule* inserer_vehicule(Ligne2* ligne, Vehicule* v){
-    if(v == NULL){
-        v = creer_vehicule(ligne);
-        v->victime = creer_victime(ligne);
-        return v;
-    }
-    if(v->id_vehicule != ligne->id_vehicule){
-        v->suivant = inserer_vehicule(ligne, v->suivant);
-    }
-    else{
-        v->victime = inserer_victime(ligne, creer_victime(ligne));
-        return v;
-        
-    }
-    
-}
-
-
-
-Accident* inserer_accident(Accident* a, Ligne2* ligne, long cle){ 
-    //Il faudra sans doute rajouter un h*
-    if(a==NULL){
-        a = creer_accident(cle);
-        a->vehicule = inserer_vehicule(ligne, a->vehicule);
-        return a;
-    }
-    else if(cle < a->cle){
-        a->fg = inserer_accident(a->fg, ligne, cle);
-    }
-    else if(cle > a->cle){
-        a->fd = inserer_accident(a->fd, ligne, cle);
-    }
-    else{
-        a->vehicule = inserer_vehicule(ligne, a->vehicule);
-        return a;
-    }
-}
-
-Accident* remplir_AVL (Accident* a, FILE* fichier){ // PROCHAIN TRUC A FAIRE !
-    int c;
-    Ligne* ligne=malloc(sizeof(Ligne));
-    if(ligne==NULL){
-        printf("erreur d'alloc\n");
-        exit(1);
-    }
-
-    Accident* a = NULL;
-
-    while((c = fgetc(fichier)) != '\n' && c != EOF){
-    }
-
-    while(fscanf(fichier,"%d;%d;%d;%*d;%d;%d;%d;%d;%d", &(ligne->annee), &(ligne->id_collision), &(ligne->id_vehicule), &(ligne->type), &(ligne->severite), &(ligne->genre), &(ligne->naissance), &(ligne->but)) == 8){
-        long cle; 
-        cle = ((ligne->annee)*100000000) + (ligne->id_collision);
-        inserer(a,ligne,cle);
-        //Equilibrer l'AVL à chaque insertion (soit ici soit dans insertion soit via autre fonction
-       
-    }
-
-
-    return;
-}
-
-
-Accident* rotation_droite (){ // A remettre au dessus de remplir_avl
-    if(a==NULL || a->fd==NULL){
+Accident* rotation_droite (Accident* a){
+    if(a == NULL || a->fg == NULL){
         return a;
     }
     Accident* pivot=a->fg;
-    int a_eq=a->eq;
-    int p_eq=pivot->eq;
+    int a_eq = a->eq;
+    int p_eq = pivot->eq;
 
-    a->fg=pivot->fd;
-    pivot->fd=a;
+    a->fg = pivot->fd;
+    pivot->fd = a;
 
-    a->eq -= min(p_eq,0)+1;
-    pivot->eq=max(max((a_eq)+2 , (a_eq)+(p_eq)+2) , (p_eq) +1 );
+    a->eq -= min2(p_eq, 0) + 1;
+    pivot->eq = max2(max2((a_eq)+2 , (a_eq)+(p_eq)+2) , (p_eq) +1 );
 
     return pivot;
 }
 
-
-Accident* rotation_gauche (Accident* a){ // A remettre au dessus de remplir_avl
+Accident* rotation_gauche (Accident* a){ 
     if(a==NULL || a->fd==NULL){
         return a;
     }
@@ -157,14 +90,13 @@ Accident* rotation_gauche (Accident* a){ // A remettre au dessus de remplir_avl
     a->fd=pivot->fg;
     pivot->fg=a;
 
-    a->eq -= max(p_eq,0)-1;
-    pivot->eq=min(min((a_eq)-2 , (a_eq)+(p_eq)-2) , (p_eq) -1 );
+    a->eq -= max2(p_eq, 0)-1;
+    pivot->eq=min2(min2((a_eq)-2 , (a_eq)+(p_eq)-2) , (p_eq) -1 );
 
     return pivot;
 }
 
-
-Accident* equilibrage(Accident* a){//A remettre au dessus de remplir_avl (en dessous des rotations)
+Accident* equilibrage(Accident* a){
     if(a==NULL){
         return NULL;
     }
@@ -186,4 +118,99 @@ Accident* equilibrage(Accident* a){//A remettre au dessus de remplir_avl (en des
 
     return a;
 }
+
+Victime* inserer_victime(Ligne2* ligne, Victime* victime){
+    if(victime == NULL){
+        return creer_victime(ligne);
+    }
+    else{
+        victime->suivant = inserer_victime(ligne, victime->suivant);
+        return victime;
+    }
+}
+
+Vehicule* inserer_vehicule(Ligne2* ligne, Vehicule* v){
+    if(v == NULL){
+        v = creer_vehicule(ligne);
+        v->victime = creer_victime(ligne);
+        return v;
+    }
+    if(v->id_vehicule != ligne->id_vehicule){
+        v->suivant = inserer_vehicule(ligne, v->suivant);
+        return v;
+    }
+    else{
+        v->victime = inserer_victime(ligne, v->victime);
+        return v;
+        
+    }
+    
+}
+
+
+Accident* inserer_accident(Accident* a, Ligne2* ligne, long cle, int* h){ 
+    //Il faudra sans doute rajouter un h*
+    if(a==NULL){
+        a = creer_accident(cle);
+        a->vehicule = inserer_vehicule(ligne, a->vehicule);
+        
+        *h = 1;
+        return a;
+    }
+    else if(cle < a->cle){
+        a->fg = inserer_accident(a->fg, ligne, cle,h);
+        *h = -(*h);
+    }
+    else if(cle > a->cle){
+        a->fd = inserer_accident(a->fd, ligne, cle,h);
+    }
+    else{
+        a->vehicule = inserer_vehicule(ligne, a->vehicule);
+        *h = 0;
+        return a;
+    }
+
+    if(*h != 0){
+        a->eq += *h;
+        a = equilibrage(a);
+
+        if(a->eq == 0){
+            *h = 0;
+        }
+        else{
+            *h = 1; // BUG ICI
+        }
+    }
+    return a;
+}
+
+Accident* remplir_AVL (Accident* a, FILE* fichier){ 
+    int c;
+    Ligne2* ligne=malloc(sizeof(Ligne2));
+    if(ligne==NULL){
+        printf("erreur d'alloc\n");
+        exit(1);
+    }
+
+    int h = 0;
+    while((c = fgetc(fichier)) != '\n' && c != EOF){
+    }
+
+    while(fscanf(fichier,"%hd;%d;%d;%*d;%hd;%hd;%hd;%hd;%hd", &(ligne->annee), &(ligne->id_collision), &(ligne->id_vehicule), &(ligne->type), &(ligne->severite), &(ligne->genre), &(ligne->naissance), &(ligne->but)) == 8){
+        long cle; 
+        cle = (((long)ligne->annee)*100000000) + (ligne->id_collision);
+        h = 0;
+        a = inserer_accident(a,ligne,cle,&h);
+       
+    }
+    free(ligne);
+
+
+    return a;
+}
+
+
+
+
+
 
