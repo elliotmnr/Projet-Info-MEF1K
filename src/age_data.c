@@ -1,7 +1,7 @@
 #include "age_data.h"
 
 
-Chainon* ajouter_age(Chainon* liste, int age){
+Chainon* ajouter_age(Chainon* liste, int age){ //Fonction qui ajoute dans une liste chainee un nouveau chainon age
     Chainon* temp = liste;
     Chainon* precedent = NULL;
     while(temp != NULL && temp->age < age){
@@ -31,13 +31,13 @@ Chainon* ajouter_age(Chainon* liste, int age){
     return liste;
 }
 
-void vide_buffer1(){
+void vide_buffer1(){ 
     int c;
     while((c = getchar()) != '\n' && c != EOF){
     }
 }
 
-int existe(Chainon* liste, int age){
+int existe(Chainon* liste, int age){ //Fonction qui renvoit 1 si chainon age present, 0 sinon
     Chainon* temp = liste;
     while(temp != NULL && temp->age < age){
         temp = temp->suivant;
@@ -48,7 +48,7 @@ int existe(Chainon* liste, int age){
     return 0;
 }
 
-void mettre_a_jour(Chainon* liste, int gender, int user_type, int age){
+void mettre_a_jour(Chainon* liste, int choix_genre, int choix_usager, int age){ //Fonction qui mets à jour le chainon selectionner. Elle va lui ajouter au compteur les 
     Chainon* temp = liste;
     while(temp != NULL && temp->age < age){
         temp = temp->suivant;
@@ -57,25 +57,25 @@ void mettre_a_jour(Chainon* liste, int gender, int user_type, int age){
         printf("Age introuvable dans AGE_DATA\n");
         exit(6);
     }
-    if(gender == 1){
-        if(user_type == 1){
+    if(choix_genre == 1){
+        if(choix_usager == 1){
             temp->homme_conducteur++;
         }
-        else if(user_type == 2){
+        else if(choix_usager == 2){
             temp->homme_passager++;
         }
-        else if(user_type == 3){
+        else if(choix_usager == 3){
             temp->homme_pieton++;
         }
     }
-    else if(gender == 2){
-        if(user_type == 1){
+    else if(choix_genre == 2){
+        if(choix_usager == 1){
             temp->femme_conducteur++;
         }
-        else if(user_type == 2){
+        else if(choix_usager == 2){
             temp->femme_passager++;
         }
-        else if(user_type == 3){
+        else if(choix_usager == 3){
             temp->femme_pieton++;
         }
     }
@@ -86,7 +86,7 @@ Chainon* remplir_liste(FILE* fichier, Chainon* liste){
     Ligne_age ligne;
     while((c = fgetc(fichier)) != '\n' && c != EOF){
     }
-    while(fscanf(fichier,"%d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d", &ligne.annee, &ligne.user_type, &ligne.gender, &ligne.birth) == 4){
+    while(fscanf(fichier,"%d;%*d;%*[^;];%*d;%d;%*d;%d;%d;%*d", &ligne.annee, &ligne.user_type, &ligne.gender, &ligne.birth) == 4){
         int age = ligne.annee - ligne.birth;   
         if(ligne.birth > 0 && age >= 0 && (ligne.gender == 1 || ligne.gender == 2) && ligne.user_type >= 1 && ligne.user_type <= 3){
             if(existe(liste, age) == 0){
@@ -98,74 +98,105 @@ Chainon* remplir_liste(FILE* fichier, Chainon* liste){
     return liste;
 }
 
-void calculer_effectifs(Chainon* temp, int genre, int usagers, int* nb_homme, int* nb_femme){
+void calculer_effectifs(Chainon* temp, int choix_genre, int choix_usager, int* nb_homme, int* nb_femme){ //Focntion qui permet de compter leffectif qui nous interesse dans la liste chainees
     *nb_homme = 0;
     *nb_femme = 0;
-    if(genre == 1 || genre == 3){
-        if(usagers == 1 || usagers == 4){
+    if(choix_genre == 1 || choix_genre == 3){
+        if(choix_usager == 1 || choix_usager == 4){
             *nb_homme += temp->homme_conducteur;
         }
-        if(usagers == 2 || usagers == 4){
+        if(choix_usager == 2 || choix_usager == 4){
             *nb_homme += temp->homme_pieton;
         }
-        if(usagers == 3 || usagers == 4){
+        if(choix_usager == 3 || choix_usager == 4){
             *nb_homme += temp->homme_passager;
         }
     }
-    if(genre == 2 || genre == 3){
-        if(usagers == 1 || usagers == 4){
+    if(choix_genre == 2 || choix_genre == 3){
+        if(choix_usager == 1 || choix_usager == 4){
             *nb_femme += temp->femme_conducteur;
         }
-        if(usagers == 2 || usagers == 4){
+        if(choix_usager == 2 || choix_usager == 4){
             *nb_femme += temp->femme_pieton;
         }
-        if(usagers == 3 || usagers == 4){
+        if(choix_usager == 3 || choix_usager == 4){
             *nb_femme += temp->femme_passager;
         }
     }
 }
 
-void init_graphique(){
-    printf("\n========== PYRAMIDE DES AGES ==========\n\n");
-    printf( "   HOMMES       || AGE ||       FEMMES\n");
+void afficher_age_tranche(int debut, int fin){
+    if(debut==fin){
+        printf("|| %3d     ||",debut);
+    }else{
+        printf("|| %3d-%3d ||",debut,fin);
+    }
 }
 
-/*void affichage_en_graphique(int age, int nb_homme, int nb_femme, int total, int maximum){
-    if(total <= 0 || maximum <= 0){
+void init_graphique(int choix_usager, int choix_precision){
+    printf("\n========== PYRAMIDE DES AGES ==========\n");
+    printf("Repartition des personnes impliquees dans les accidents\n");
+    if(choix_usager == 1){
+        printf("Usagers : Conducteurs\n");
+    }
+    else if(choix_usager == 2){
+        printf("Usagers : Pietons\n");
+    }
+    else if(choix_usager == 3){
+        printf("Usagers : Passagers\n");
+    }
+    else{
+        printf("Usagers : Tous les usagers\n");
+    }
+    if(choix_precision == 1){
+        printf("Precision : Age par age\n");
+    }
+    else if(choix_precision == 2){
+        printf("Precision : Tranches de 5 ans\n");
+    }
+    else if(choix_precision == 3){
+        printf("Precision : Tranches de 10 ans\n");
+    }
+    printf("\n%59s %11s %-50s\n\n", "HOMMES (%)", "AGE", "FEMMES (%)");
+}
+
+void affichage_pyramide_ages(int debut,int fin, int nb_homme, int nb_femme, int total, int choix_precision){
+    if(total == 0){
         return;
     }
-    int largeur = 30;
-    int nb_blocs_homme = round(30.0 * nb_homme / maximum);
-    int nb_blocs_femme = round(30.0 * nb_femme / maximum);
+    int largeur = 50;
+    int coefficient =10;
+    if(choix_precision ==2){
+        coefficient = 4;
+    } else if(choix_precision == 3){
+        coefficient = 2;
+    }
     float pourcentage_homme = 100.0 * nb_homme / total;
     float pourcentage_femme = 100.0 * nb_femme / total;
-    int nb_espace_homme = largeur - nb_blocs_homme;
-    int nb_espace_femme = largeur - nb_blocs_femme;
-    printf("%.2f %%", pourcentage_homme);
-    for(int i = 0; i < nb_espace_homme; i++){
+    int nb_blocs_homme = round(pourcentage_homme*coefficient);
+    int nb_blocs_femme = round(pourcentage_femme*coefficient);
+    printf("%05.2f %% ", pourcentage_homme);
+    for(int i = 0; i < largeur - nb_blocs_homme; i++){
         printf(" ");
     }
     for(int i = 0; i < nb_blocs_homme; i++){
         printf("█");
     }
-    printf(" || %3d || ", age);
+    afficher_age_tranche(debut,fin);
     for(int i = 0; i < nb_blocs_femme; i++){
         printf("█");
     }
-    for(int i = 0; i < nb_espace_femme; i++){
-        printf(" ");
-    }
-    printf(" %.2f %%\n", pourcentage_femme);
+    printf(" %.2f", pourcentage_femme);
+    printf("\n");
 }
-*/
 
-void affichage_graphique_barre(int age, int total, int nb_type_selec){
+void affichage_graphique_simple(int debut,int fin, int total, int nb_type_selec){
     if(total == 0){
         return;
     }
     float pourcentage = 100.0 * nb_type_selec / total;
     int nb_blocs = round(pourcentage * 2);
-    printf("|| %3d || ", age);
+    afficher_age_tranche(debut,fin);
     for(int i = 0; i < nb_blocs; i++){
         printf("█");
     }
@@ -180,12 +211,43 @@ void fin_graphique_barre(){
     printf("\n");
 }
 
-void afficher_age_data(Chainon* liste, int genre, int usagers){
+void affichage_graphique_usagers(int debut,int fin, int total, int nb_conducteurs, int nb_passagers, int nb_pietons){
+    if(total <= 0){
+        return;
+    }
+    float pourcentage_conducteurs = 100.0 * nb_conducteurs / total;
+    float pourcentage_passagers = 100.0 * nb_passagers / total;
+    float pourcentage_pietons = 100.0 * nb_pietons / total;
+    float pourcentage_total = 100.0 * (nb_conducteurs+nb_passagers+nb_pietons) / total;
+    int nb_blocs_conducteurs = round(pourcentage_conducteurs);
+    int nb_blocs_passagers = round(pourcentage_passagers);
+    int nb_blocs_pietons = round(pourcentage_pietons);
+    afficher_age_tranche(debut,fin);
+    for(int i = 0; i<nb_blocs_conducteurs;i++){
+        printf("#");
+    }
+    for(int i = 0; i<nb_blocs_passagers;i++){
+        printf("$");
+    }
+    for(int i = 0; i<nb_blocs_pietons;i++){
+        printf("*");
+    }
+    printf("%.2f\n", pourcentage_total);
+}
+
+void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision){
     Chainon* temp = liste;
     int total = 0;
     int nb_homme, nb_femme;
+    int taille_tranche = 1;
+    if(choix_precision == 2){
+        taille_tranche = 5;
+    }
+    else if(choix_precision == 3){
+        taille_tranche = 10;
+    }
     while(temp != NULL){
-        calculer_effectifs(temp, genre, usagers, &nb_homme, &nb_femme);
+        calculer_effectifs(temp, choix_genre, choix_usager, &nb_homme, &nb_femme);
         total += nb_homme + nb_femme;
         temp = temp->suivant;
     }
@@ -193,20 +255,59 @@ void afficher_age_data(Chainon* liste, int genre, int usagers){
         printf("Aucune donnee disponible.\n");
         return;
     }
-    temp = liste;
-    printf("\n========== STATISTIQUES PAR AGE ==========\n");
-    while(temp != NULL){
-        calculer_effectifs(temp, genre, usagers, &nb_homme, &nb_femme);
-        affichage_graphique_barre(temp->age, total, nb_homme + nb_femme);
-        temp = temp->suivant;
+    if(choix_graphique==2){
+        init_graphique(choix_usager,choix_precision);
     }
-    fin_graphique_barre();
+    temp = liste;
+    while(temp != NULL){
+        int debut, fin;
+        if(temp->age == 0){
+            debut = 0;
+            fin = 0;
+        }
+        else{
+            debut = temp->age - (temp->age - 1) % taille_tranche;
+            fin = debut + taille_tranche - 1;
+        }
+        int total_homme = 0; //effectifs de la tranche entiere
+        int total_femme = 0;
+        int total_conducteurs = 0;
+        int total_passagers = 0;
+        int total_pietons = 0;
+        while(temp != NULL && temp->age <= fin){
+            if(choix_graphique == 1 || choix_graphique == 2){
+                calculer_effectifs(temp, choix_genre, choix_usager, &nb_homme, &nb_femme);
+                total_homme += nb_homme;
+                total_femme += nb_femme;
+            }
+            else if(choix_graphique == 3){
+                calculer_effectifs(temp, choix_genre, 1, &nb_homme, &nb_femme);
+                total_conducteurs += nb_homme + nb_femme;
+                calculer_effectifs(temp, choix_genre, 2, &nb_homme, &nb_femme);
+                total_pietons += nb_homme + nb_femme;
+                calculer_effectifs(temp, choix_genre, 3, &nb_homme, &nb_femme);
+                total_passagers += nb_homme + nb_femme;
+            }
+            temp = temp->suivant;
+        }
+        if(choix_graphique == 1){
+            affichage_graphique_simple(debut, fin, total, total_homme + total_femme);
+        }
+        else if(choix_graphique == 2){
+            affichage_pyramide_ages(debut, fin, total_homme, total_femme, total, choix_precision);
+        }
+        else if(choix_graphique == 3){
+            affichage_graphique_usagers(debut, fin, total, total_conducteurs, total_passagers, total_pietons);
+        }
+    }
     printf("\nTotal : %d personnes\n", total);
 }
 
-void menu_age_data(Chainon* liste){
+void menu_age_data(Chainon* liste){ //Fonction d'affichage du menu interface utilisateur
     int choix_genre;
     int choix_usager;
+    int choix_precision;
+    int choix_graphique;
     int verif;
     do{
         printf("\n========== MODE AGE_DATA ==========\n");
@@ -244,7 +345,41 @@ void menu_age_data(Chainon* liste){
             printf("Choix du type d'usagers invalide, veuillez selectionner a nouveau\n");
         }
     }while(verif != 1 || choix_usager < 1 || choix_usager > 4);
-    afficher_age_data(liste, choix_genre, choix_usager);
+    do{
+        printf("Veuillez selectionner le type de graphique :\n");
+        printf("1 - Repartition simple par age\n");
+        if(choix_genre == 3){
+            printf("2 - Pyramides des ages\n");
+        }
+        if(choix_usager == 4){
+            printf("3 - Comparaison des types d'usagers\n");
+        }
+        printf("\nVotre choix : ");
+        verif= scanf("%d",&choix_graphique);
+        if(verif == EOF){
+            return;
+        }
+        vide_buffer1();
+        if(verif != 1 || choix_graphique < 1 || choix_graphique > 3 || (choix_graphique==2 && choix_genre != 3) || (choix_graphique == 3 && choix_usager != 4)){
+            printf("Choix du type de graphique invalide, veuillez selectionner a nouveau\n");
+        }
+    }while(verif != 1 || choix_graphique < 1 || choix_graphique > 3 || (choix_graphique==2 && choix_genre != 3) || (choix_graphique == 3 && choix_usager != 4));
+    do{
+        printf("Veuillez selectionner la precision :\n");
+        printf("1 - Age par age\n");
+        printf("2 - Tranches de 5 ans\n");
+        printf("3 - Tranches de 10 ans\n\n");
+        printf("Votre choix : ");
+        verif= scanf("%d",&choix_precision);
+        if(verif == EOF){
+            return;
+        }
+        vide_buffer1();
+        if(verif != 1 || choix_precision < 1 || choix_precision > 3){
+            printf("Choix de la precision invalide, veuillez selectionner a nouveau\n");
+        }
+    }while(verif != 1 || choix_precision < 1 || choix_precision > 3);
+    afficher_age_data(liste, choix_genre, choix_usager, choix_graphique, choix_precision);
 }
 
 
