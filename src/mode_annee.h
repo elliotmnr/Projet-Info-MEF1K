@@ -27,5 +27,7 @@ void initialisation_tab(Annee tab[20]);
 void remplir_tableau(FILE* fichier, Annee tab[20]);
 int choix_annee();
 void afficher_stats(Annee tab[20], int annee);
-void vide_buffer();
+
+
+
 #endif
