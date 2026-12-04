@@ -39,7 +39,9 @@ void init_graphique(int choix_usager, int choix_precision);
 void afficher_age_tranche(int debut, int fin);
 void affichage_pyramide_ages(int debut, int fin, int nb_homme, int nb_femme, int total, int choix_precision);
 void affichage_graphique_simple(int debut, int fin, int total, int nb_type_selec);
-void affichage_graphique_usagers(int debut, int fin, int total, int nb_conducteurs, int nb_passagers, int nb_pietons);
+void init_graphique_simple(int choix_genre, int choix_usager);
+void affichage_graphique_usagers(int debut, int fin, int total, int nb_conducteurs, int nb_passagers, int nb_pietons, int choix_precision);
+void init_graphique_usagers(int choix_genre, int choix_precision);
 void fin_graphique_barre(void);
 
 void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision);

@@ -160,21 +160,22 @@ void init_graphique(int choix_usager, int choix_precision){
     printf("\n%59s %11s %-50s\n\n", "HOMMES (%)", "AGE", "FEMMES (%)");
 }
 
-void affichage_pyramide_ages(int debut,int fin, int nb_homme, int nb_femme, int total, int choix_precision){
+void affichage_pyramide_ages(int debut, int fin, int nb_homme, int nb_femme, int total, int choix_precision){
     if(total == 0){
         return;
     }
     int largeur = 50;
-    int coefficient =10;
-    if(choix_precision ==2){
+    int coefficient = 10;
+    if(choix_precision == 2){
         coefficient = 4;
-    } else if(choix_precision == 3){
+    }
+    else if(choix_precision == 3){
         coefficient = 2;
     }
     float pourcentage_homme = 100.0 * nb_homme / total;
     float pourcentage_femme = 100.0 * nb_femme / total;
-    int nb_blocs_homme = round(pourcentage_homme*coefficient);
-    int nb_blocs_femme = round(pourcentage_femme*coefficient);
+    int nb_blocs_homme = round(pourcentage_homme * coefficient);
+    int nb_blocs_femme = round(pourcentage_femme * coefficient);
     printf("%05.2f %% ", pourcentage_homme);
     for(int i = 0; i < largeur - nb_blocs_homme; i++){
         printf(" ");
@@ -182,25 +183,60 @@ void affichage_pyramide_ages(int debut,int fin, int nb_homme, int nb_femme, int 
     for(int i = 0; i < nb_blocs_homme; i++){
         printf("█");
     }
-    afficher_age_tranche(debut,fin);
+    afficher_age_tranche(debut, fin);
     for(int i = 0; i < nb_blocs_femme; i++){
         printf("█");
     }
-    printf(" %.2f", pourcentage_femme);
-    printf("\n");
+    for(int i = 0; i < largeur - nb_blocs_femme; i++){
+        printf(" ");
+    }
+    printf(" %6.2f %%\n", pourcentage_femme);
 }
 
-void affichage_graphique_simple(int debut,int fin, int total, int nb_type_selec){
+void init_graphique_simple(int choix_genre, int choix_usager){
+    printf("\n========== REPARTITION PAR AGE ==========\n");
+    printf("Repartition des personnes impliquees dans les accidents\n");
+    if(choix_genre == 1){
+        printf("Genre : Hommes\n");
+    }
+    else if(choix_genre == 2){
+        printf("Genre : Femmes\n");
+    }
+    else{
+        printf("Genre : Hommes et Femmes\n");
+    }
+    if(choix_usager == 1){
+        printf("Usagers : Conducteurs\n");
+    }
+    else if(choix_usager == 2){
+        printf("Usagers : Pietons\n");
+    }
+    else if(choix_usager == 3){
+        printf("Usagers : Passagers\n");
+    }
+    else{
+        printf("Usagers : Tous les usagers\n");
+    }
+    printf("Echelle : 1 %% = 2 blocs\n\n");
+    printf("%13s %-50s %9s\n", "AGE", "REPARTITION", "PART (%)");
+}
+
+void affichage_graphique_simple(int debut, int fin, int total, int nb_type_selec){
     if(total == 0){
         return;
     }
+    int largeur = 50;
+    int coefficient = 2;
     float pourcentage = 100.0 * nb_type_selec / total;
-    int nb_blocs = round(pourcentage * 2);
-    afficher_age_tranche(debut,fin);
+    int nb_blocs = round(pourcentage * coefficient);
+    afficher_age_tranche(debut, fin);
     for(int i = 0; i < nb_blocs; i++){
-        printf("█");
+        printf("#");
     }
-    printf(" %.2f %%\n", pourcentage);
+    for(int i = 0; i < largeur - nb_blocs; i++){
+        printf(" ");
+    }
+    printf(" %6.2f %%\n", pourcentage);
 }
 
 void fin_graphique_barre(){
@@ -211,28 +247,69 @@ void fin_graphique_barre(){
     printf("\n");
 }
 
-void affichage_graphique_usagers(int debut,int fin, int total, int nb_conducteurs, int nb_passagers, int nb_pietons){
+void init_graphique_usagers(int choix_genre, int choix_precision){
+    printf("\n========== REPARTITION PAR TYPE D'USAGER ==========\n");
+    printf("Repartition des personnes impliquees dans les accidents\n");
+    if(choix_genre == 1){
+        printf("Genre : Hommes\n");
+    }
+    else if(choix_genre == 2){
+        printf("Genre : Femmes\n");
+    }
+    else{
+        printf("Genre : Hommes et Femmes\n");
+    }
+    if(choix_precision == 1){
+        printf("Precision : Age par age\n");
+    }
+    else if(choix_precision == 2){
+        printf("Precision : Tranches de 5 ans\n");
+    }
+    else if(choix_precision == 3){
+        printf("Precision : Tranches de 10 ans\n");
+    }
+    printf("\nLegende :\n");
+    printf("# : Conducteurs\n");
+    printf("$ : Passagers\n");
+    printf("* : Pietons\n");
+    printf("Echelle : 1 %% = 2 blocs\n\n");
+    printf("%13s %-50s %9s\n", "AGE", "REPARTITION", "PART (%)");
+}
+
+void affichage_graphique_usagers(int debut, int fin, int total, int nb_conducteurs, int nb_passagers, int nb_pietons, int choix_precision){
     if(total <= 0){
         return;
+    }
+    int largeur = 50;
+    int coefficient = 5;
+    if(choix_precision == 2){
+        coefficient = 2;
+    }
+    else if(choix_precision == 3){
+        coefficient = 1;
     }
     float pourcentage_conducteurs = 100.0 * nb_conducteurs / total;
     float pourcentage_passagers = 100.0 * nb_passagers / total;
     float pourcentage_pietons = 100.0 * nb_pietons / total;
-    float pourcentage_total = 100.0 * (nb_conducteurs+nb_passagers+nb_pietons) / total;
-    int nb_blocs_conducteurs = round(pourcentage_conducteurs);
-    int nb_blocs_passagers = round(pourcentage_passagers);
-    int nb_blocs_pietons = round(pourcentage_pietons);
-    afficher_age_tranche(debut,fin);
-    for(int i = 0; i<nb_blocs_conducteurs;i++){
+    float pourcentage_total = 100.0 * (nb_conducteurs + nb_passagers + nb_pietons) / total;
+    int nb_blocs_conducteurs = round(pourcentage_conducteurs * coefficient);
+    int nb_blocs_passagers = round(pourcentage_passagers * coefficient);
+    int nb_blocs_pietons = round(pourcentage_pietons * coefficient);
+    int nb_blocs_total = nb_blocs_conducteurs + nb_blocs_passagers + nb_blocs_pietons;
+    afficher_age_tranche(debut, fin);
+    for(int i = 0; i < nb_blocs_conducteurs; i++){
         printf("#");
     }
-    for(int i = 0; i<nb_blocs_passagers;i++){
+    for(int i = 0; i < nb_blocs_passagers; i++){
         printf("$");
     }
-    for(int i = 0; i<nb_blocs_pietons;i++){
+    for(int i = 0; i < nb_blocs_pietons; i++){
         printf("*");
     }
-    printf("%.2f\n", pourcentage_total);
+    for(int i = 0; i < largeur - nb_blocs_total; i++){
+        printf(" ");
+    }
+    printf(" %6.2f %%\n", pourcentage_total);
 }
 
 void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision){
@@ -255,8 +332,14 @@ void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int ch
         printf("Aucune donnee disponible.\n");
         return;
     }
-    if(choix_graphique==2){
-        init_graphique(choix_usager,choix_precision);
+    if(choix_graphique == 1){
+        init_graphique_simple(choix_genre, choix_usager);
+    }
+    else if(choix_graphique == 2){
+        init_graphique(choix_usager, choix_precision);
+    }
+    else if(choix_graphique == 3){
+        init_graphique_usagers(choix_genre, choix_precision);
     }
     temp = liste;
     while(temp != NULL){
@@ -297,7 +380,7 @@ void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int ch
             affichage_pyramide_ages(debut, fin, total_homme, total_femme, total, choix_precision);
         }
         else if(choix_graphique == 3){
-            affichage_graphique_usagers(debut, fin, total, total_conducteurs, total_passagers, total_pietons);
+            affichage_graphique_usagers(debut, fin, total, total_conducteurs, total_passagers, total_pietons,choix_precision);
         }
     }
     printf("\nTotal : %d personnes\n", total);
