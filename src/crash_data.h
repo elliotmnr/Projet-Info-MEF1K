@@ -1,5 +1,5 @@
-#ifndef AGE_DATA
-#define AGE_DATA
+#ifndef CRASH_DATA
+#define CRASH_DATA
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,6 +16,7 @@ typedef struct{
     int id_vehicule;
     short severite;
     short but;
+
 }Ligne2;
 
 typedef struct Victime{
@@ -29,12 +30,9 @@ typedef struct Victime{
 
 typedef struct Vehicule{
     int id_vehicule; //identifiant d'un vehicule
-    
     struct Vehicule* suivant;
     Victime* victime;
-
     int but;//purpose
-    
 
 }Vehicule;//liste chainee 1
 
@@ -45,12 +43,30 @@ typedef struct Accident{
     struct Accident* fd;
     Vehicule* vehicule; 
     short eq ;
+    int h;
+
 }Accident;// AVL principal
 
+//Fonctions crash_data.c
+int min2(int a, int b);
+int max2(int a, int b);
+Accident* creer_accident(long c);
+Vehicule* creer_vehicule(Ligne2* ligne);
+Victime* creer_victime(Ligne2* ligne);
+Accident* rotation_droite (Accident* a);
+Accident* rotation_gauche (Accident* a);
+Accident* equilibrage(Accident* a);
+Victime* inserer_victime(Ligne2* ligne, Victime* victime);
+Vehicule* inserer_vehicule(Ligne2* ligne, Vehicule* v);
+Accident* inserer_accident(Accident* a, Ligne2* ligne, long cle, int* h);
+Accident* remplir_AVL (Accident* a, FILE* fichier);
 
-void vide_buffer();
-
-
+//fonctions affichage_crash.c
+int choix_collision();
+Accident* rechercher_accident(Accident* a, long cle);
+void afficher_vehicule(Vehicule* vehicule);
+void afficher_victimes(Victime* victime);
+void affichage_donnees_avl(Accident* a, long cle);
 
 
 #endif
