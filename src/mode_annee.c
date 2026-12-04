@@ -1,5 +1,5 @@
 #include "mode_annee.h"
-
+#include "vide_buffer.h"
 
 void initialisation_tab(Annee tab[20]){
     for(int i=0; i<20 ; i++){
