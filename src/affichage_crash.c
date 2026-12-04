@@ -1,0 +1,133 @@
+#include "crash_data.h"
+#include "vide_buffer.h"
+
+int choix_collision(){
+    int verif = 0;
+    int id_collision = -1;
+    do{
+        printf("Quel numéro de collision voulez-vous observer ?\n");
+        verif = scanf("%d",&id_collision);
+        vide_buffer();
+        if(verif != 1 || id_collision <= 0){
+            printf("Choix invalide !\n");
+            id_collision = -1;
+        }
+    }while(id_collision <=0);
+    
+    return id_collision;
+}
+
+Accident* rechercher_accident(Accident* a, long cle){
+    if(a == NULL){
+        printf("Il n'y a pas d'accident qui ait pour clé : %ld\n",cle);
+        return NULL; 
+    }
+    else if(cle < a->cle){
+        return rechercher_accident(a->fg, cle);
+    }
+    else if(cle > a->cle){
+        return rechercher_accident(a->fd, cle);
+    }
+    else{
+        return a;
+    }
+}
+
+
+void afficher_vehicule(Vehicule* vehicule){
+    if(vehicule == NULL){
+        printf("Pas de vehicule implique (probleme !)\n");
+        return;
+    }
+    Vehicule* tampon;
+    tampon = vehicule;
+    int compteur = 1;
+    while(tampon != NULL){
+        if(tampon->but == -1 || tampon->but == 0){
+            printf("Vehicule n°%d : type de trajet non renseigne\n", compteur);
+        }
+        else if(tampon->but == 1){
+            printf("Vehicule n°%d : Domicile - Travail\n", compteur);
+        }
+        else if(tampon->but == 2){
+            printf("Vehicule n°%d : Domicile - Ecole\n", compteur);
+        }
+        else if(tampon->but == 3){
+            printf("Vehicule n°%d : Courses\n", compteur);
+        }
+        else if(tampon->but == 4){
+            printf("Vehicule n°%d : Deplacement professionnel\n", compteur);
+        }
+        else if(tampon->but == 5){
+            printf("Vehicule n°%d : Loisirs\n", compteur);
+        }
+        else if(tampon->but >= 6){
+            printf("Vehicule n°%d : Autre\n", compteur);
+        }
+        
+        afficher_victimes(tampon->victime);
+        
+        tampon = tampon->suivant;
+        compteur++;
+    }
+}
+
+void afficher_victimes(Victime* victime){
+    if(victime == NULL){
+        printf("\tPas de victime dans le vehicule (probleme !)\n");
+    }
+    Victime* tampon;
+    tampon = victime;
+    int compteur = 1;
+
+    while(tampon != NULL){        
+        if(tampon->severite == 1){
+            if(tampon->genre == 1){
+                printf("\tVictime n°%d, Homme de %d ans, indemne \n", compteur,tampon->age);
+            }
+            if(tampon->genre == 2){
+                printf("\tVictime n°%d, Femme de %d ans, indemne \n", compteur,tampon->age);
+            }
+        }
+        else if(tampon->severite == 2){
+            if(tampon->genre == 1){
+                printf("\tVictime n°%d, Homme de %d ans, mort \n", compteur,tampon->age);
+            }
+            if(tampon->genre == 2){
+                printf("\tVictime n°%d, Femme de %d ans, morte \n", compteur,tampon->age);
+            }
+        }
+        else if(tampon->severite == 3){
+            if(tampon->genre == 1){
+                printf("\tVictime n°%d, Homme de %d ans, gravement blesse \n", compteur,tampon->age);
+            }
+            if(tampon->genre == 2){
+                printf("\tVictime n°%d, Femme de %d ans, gravement blessee \n", compteur,tampon->age);
+            }
+        }
+        else if(tampon->severite == 4){
+            if(tampon->genre == 1){
+                printf("\tVictime n°%d, Homme de %d ans, legerement blesse \n", compteur,tampon->age);
+            }
+            if(tampon->genre == 2){
+                printf("\tVictime n°%d, Femme de %d ans, legerement blessee \n", compteur,tampon->age);
+            }
+        }
+        tampon = tampon->suivant;
+        compteur ++;
+    }
+    
+}
+
+
+
+
+void affichage_donnees_avl(Accident* a, long cle){
+    Accident* tampon;
+    tampon = rechercher_accident(a, cle);
+    if(tampon == NULL){
+        return;
+    }
+    printf("\nAccident : %ld\n", tampon->cle);
+    afficher_vehicule(tampon->vehicule);
+}
