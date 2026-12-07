@@ -53,7 +53,7 @@ int main(int argc, char *argv[]){
 */
 
     //MODE CRASH DATA
-    if(strcmp(argv[1], "CRASH_DATA") == 0){
+    else if(strcmp(argv[1], "CRASH_DATA") == 0){
         
         long cle;
         short annee;
