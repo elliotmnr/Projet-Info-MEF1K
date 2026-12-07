@@ -73,7 +73,7 @@ Accident* rotation_droite (Accident* a){
     a->fg = pivot->fd;
     pivot->fd = a;
 
-    a->eq -= min2(p_eq, 0) + 1;
+    a->eq = a_eq - min2(p_eq, 0) + 1;
     pivot->eq = max2(max2((a_eq)+2 , (a_eq)+(p_eq)+2) , (p_eq) +1 );
 
     return pivot;
@@ -90,8 +90,8 @@ Accident* rotation_gauche (Accident* a){
     a->fd=pivot->fg;
     pivot->fg=a;
 
-    a->eq -= max2(p_eq, 0)-1;
-    pivot->eq=min2(min2((a_eq)-2 , (a_eq)+(p_eq)-2) , (p_eq) -1 );
+    a->eq = a_eq - max2(p_eq, 0)-1;
+    pivot->eq = min2(min2((a_eq)-2 , (a_eq)+(p_eq)-2) , (p_eq) -1 );
 
     return pivot;
 }
