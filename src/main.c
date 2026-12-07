@@ -1,4 +1,4 @@
-#include "mode_annee.h"
+#include "annee_data.h"
 #include "age_data.h"
 #include "crash_data.h"
 #include "vide_buffer.h"
@@ -69,7 +69,7 @@ int main(int argc, char *argv[]){
         else{
             while(continuer == 1){
                 
-                annee = choix_annee(); //Utilisation d'une fonction de mode_annee.c
+                annee = choix_annee(); //Utilisation d'une fonction de annee_data.c
                 id_collision = choix_collision();
 
                 cle = (((long)annee)*100000000) + ((long)id_collision);
