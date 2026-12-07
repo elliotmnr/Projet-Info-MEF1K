@@ -16,6 +16,35 @@ int max2(int a, int b){
     return b; 
 }
 
+void liberer_victime(Victime* v){
+    Victime* tampon;
+    while(v != NULL){
+        tampon = v;
+        v = v->suivant;
+        free(tampon);
+    }
+}
+
+void liberer_vehicule(Vehicule* v){
+    Vehicule* tampon;
+    while(v != NULL){
+        liberer_victime(v->victime);
+        tampon = v;
+        v = v->suivant;
+        free(tampon);
+    }
+}
+
+void liberer_AVL(Accident* a){
+    if(a == NULL){
+        return;
+    }
+    liberer_AVL(a->fg);
+    liberer_AVL(a->fd);
+    liberer_vehicule(a->vehicule);
+    free(a);
+}
+
 
 Accident* creer_accident(long c){
     Accident* nouveau=malloc(sizeof(Accident));
