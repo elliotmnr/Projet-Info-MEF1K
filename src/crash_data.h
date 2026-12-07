@@ -50,6 +50,9 @@ typedef struct Accident{
 //Fonctions crash_data.c
 int min2(int a, int b);
 int max2(int a, int b);
+void liberer_victime(Victime* v);
+void liberer_vehicule(Vehicule* v);
+void liberer_AVL(Accident* a);
 Accident* creer_accident(long c);
 Vehicule* creer_vehicule(Ligne2* ligne);
 Victime* creer_victime(Ligne2* ligne);
