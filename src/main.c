@@ -86,6 +86,7 @@ int main(int argc, char *argv[]){
                 }while(continuer != 0 && continuer != 1);
 
             }
+            liberer_AVL(a);
         }
     }
 
