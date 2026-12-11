@@ -27,7 +27,9 @@ void initialisation_tab(Annee tab[20]);
 void remplir_tableau(FILE* fichier, Annee tab[20]);
 int choix_annee();
 void afficher_stats(Annee tab[20], int annee);
-
+int min_annee(Annee tab[20], int res);
+int max_annee(Annee tab[20], int res);
+void afficher_extremums(Annee tab[20]);
 
 
 #endif

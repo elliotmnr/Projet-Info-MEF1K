@@ -79,7 +79,166 @@ void afficher_stats(Annee tab[20], int annee){
     printf("En %d, Il y a eu :\n",annee);
     couleur("0");
     printf("- %d accidents \n- %d indemnes \n- %d tues \n- %d blesses graves \n- %d blesses leger\n ", accidents , indemnes, morts, grave , leger);
-    printf("______________________________________________________________________\n");
+    printf("______________________________________________________________________\n\n");
+    afficher_extremums(tab);
 }
 
+
+
+int min_annee(Annee tab[20], int res){
+    int min;
+    int annee_min = 2005;
+    if(res == 1){
+        min = tab[0].total_accident;
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_accident < min){
+                min = tab[i].total_accident;
+                annee_min = i;
+            }
+        }
+    }
+    else if(res == 2){
+        min = tab[0].total_mort;
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_mort < min){
+                min = tab[i].total_mort;
+                annee_min = i;
+            }
+        }
+    }
+    else if(res == 3){
+        min = tab[0].total_indemne;
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_indemne < min){
+                min = tab[i].total_indemne;
+                annee_min = i;
+            }
+        }
+    }
+    else if(res == 4){
+        min = tab[0].total_blesse_leger;
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_blesse_leger < min){
+                min = tab[i].total_blesse_leger;
+                annee_min = i;
+            }
+        }
+    }
+    else if(res == 5){
+        min = tab[0].total_blesse_grave;
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_blesse_grave < min){
+                min = tab[i].total_blesse_grave;
+                annee_min = i;
+            }
+        }
+    }
+    return annee_min + 2005;
+}
+
+
+int max_annee(Annee tab[20], int res){
+    int max = 0;
+    int annee_max = 2005;
+    if(res == 1){
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_accident > max){
+                max = tab[i].total_accident;
+                annee_max = i;
+            }
+        }
+    }
+    else if(res == 2){
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_mort > max){
+                max = tab[i].total_mort;
+                annee_max = i;
+            }
+        }
+    }
+    else if(res == 3){
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_indemne > max){
+                max = tab[i].total_indemne;
+                annee_max = i;
+            }
+        }
+    }
+    else if(res == 4){
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_blesse_leger > max){
+                max = tab[i].total_blesse_leger;
+                annee_max = i;
+            }
+        }
+    }
+    else if(res == 5){
+        for(int i = 1; i<20 ; i++){
+            if(tab[i].total_blesse_grave > max){
+                max = tab[i].total_blesse_grave;
+                annee_max = i;
+            }
+        }
+    }
+    return annee_max + 2005;
+}
+
+void afficher_extremums(Annee tab[20]){
+    int res;
+    int verif;
+    printf("Voulez-vous voir la pire et la meilleure annee ?\n");
+    printf("1 : OUI\n2 : NON\n");
+    do{
+        verif = scanf("%d", &res);
+        vide_buffer();
+        
+        if(verif != 1 || (res < 1 || res > 2)){
+            couleur("31");
+            printf("Choix invalide !\n");
+            couleur("0");
+        }
+    }while(verif != 1 || (res < 1 || res > 2));
+
+
+    if(res == 1 ){
+        couleur("1");
+        printf("En fonction de :\n");
+        couleur("0");
+        printf("\t1 : de nombre d'accidents\n\t2 : de morts\n\t3 : d'indemnes\n\t4 : de legerement blesses\n\t5 : de gravement blesses\n ");
+        
+        do{
+            verif = scanf("%d", &res);
+            vide_buffer();
+
+            if(verif != 1 || (res < 1 || res > 5)){
+                couleur("31");
+                printf("Choix invalide !");
+                couleur("0");
+            }
+        }while(verif != 1 || (res < 1 || res > 5));
+        
+
+        if(res == 1){
+            printf("L'annee avec le plus d'accidents est %d\n", max_annee(tab,1));
+            printf("L'annee avec le moins d'accidents est %d\n", min_annee(tab,1));
+        }
+        else if(res == 2){
+            printf("L'annee avec le plus de morts est %d\n", max_annee(tab,2));
+            printf("L'annee avec le moins de morts est %d\n", min_annee(tab,2));
+        }
+        else if(res == 3){
+            printf("L'annee avec le plus d'indemnes est %d\n", max_annee(tab,3));
+            printf("L'annee avec le moins d'indemnes' est %d\n", min_annee(tab,3));
+        }
+        else if(res == 4){
+            printf("L'annee avec le plus de legerement blesses est %d\n", max_annee(tab,4));
+            printf("L'annee avec le moins de legerement blesses est %d\n", min_annee(tab,4));
+        }
+        else if(res == 5){
+            printf("L'annee avec le plus de gravement blesses est %d\n", max_annee(tab,5));
+            printf("L'annee avec le moins de gravement blesses est %d\n", min_annee(tab,5));
+        }
+
+    }
+}
 
