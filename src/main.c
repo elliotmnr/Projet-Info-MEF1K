@@ -7,13 +7,17 @@
 
 int main(int argc, char *argv[]){
     if(argc != 3){
+        couleur("31"); //ROUGE
         printf("Utilisation : %s <mode> <fichier>\n", argv[0]);
+        couleur("0");
         return 1;
     }
     FILE* fichier = NULL;
     fichier = fopen(argv[2], "r");
     if(fichier == NULL){
+        couleur("31"); //ROUGE
         printf("Erreur d'ouverture du fichier\n");
+        couleur("0");
         return 1;
     }
 
@@ -44,7 +48,7 @@ int main(int argc, char *argv[]){
 
 /*
     // MODE AGE DATA
-    else if(strcmp(argv[1], "AGE_DATA") == 0){
+    else if(strcmp(argv[1], "AGE_DATA") == 0){ //A MODIFIER POUR DEMANDER SI L'UTILISATEUR VEUT CONTINUER
         Chainon* liste = NULL;
         liste = remplir_liste(fichier, liste);
         menu_age_data(liste);
@@ -92,7 +96,9 @@ int main(int argc, char *argv[]){
 
     // MODE INCONNU
     else {
+        couleur("31"); //ROUGE
         printf("Mode inconnu : %s\n", argv[1]);
+        couleur("0");
     }
 
     fclose(fichier);
