@@ -6,11 +6,14 @@
 int choix_collision(){
     int verif = 0;
     int id_collision = -1;
+    char fin;
     do{
         printf("Quel numero de collision voulez-vous observer ?\n");
-        verif = scanf("%d",&id_collision);
-        vide_buffer();
-        if(verif != 1 || id_collision <= 0){
+        verif = scanf("%d%c",&id_collision, &fin);
+        if(verif != 1 || fin != '\n' || id_collision <= 0){
+            if(verif == 0 || fin != '\n'){
+                vide_buffer();
+            }
             couleur("31");
             printf("Choix invalide !\n");
             couleur("0");
