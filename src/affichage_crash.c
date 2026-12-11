@@ -160,8 +160,10 @@ void affichage_donnees_avl(Accident* a, long cle){
     if(tampon == NULL){
         return;
     }
+    printf("______________________________________________________________________\n");
     couleur("1");//EN GRAS
     printf("\nAccident : %ld\n\n", tampon->cle);
     couleur("0");
+    printf("______________________________________________________________________\n");
     afficher_vehicule(tampon->vehicule);
 }
