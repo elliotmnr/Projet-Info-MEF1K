@@ -1,5 +1,5 @@
 #include "age_data.h"
-
+#include "commun.h"
 
 Chainon* ajouter_age(Chainon* liste, int age){ //Fonction qui ajoute dans une liste chainee un nouveau chainon age
     Chainon* temp = liste;
