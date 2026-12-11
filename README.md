@@ -25,3 +25,30 @@ Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin v
 ├── affichage_crash.c    # Recherche et affichage formaté dans l'AVL
 ├── vide_buffer.c / .h   # Fonctions utilitaires de nettoyage de l'entrée standard
 └── Makefile             # Automatisation de la compilation séparée
+
+## Prérequis et compilation
+
+# Prérequis
+
+ - Compilateur gcc
+ - Utilitaire Make
+ - Terminal compatible avec les séquences de couleurs ANSI (Linux, macOS, WSL ou Windows Terminal)
+
+# Compiler le projet
+
+A la racine du dépôt, executez simplement :
+
+'''text
+make
+
+Cette commande compile séparément chaque module en fichiers objets (.o) et génère l'exécutable exec.
+
+
+## Nettoyer les fichiers de compilation
+Pour supprimer les fichiers objets et l'exécutable
+
+
+
+
+
+
