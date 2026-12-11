@@ -1,5 +1,5 @@
 #include "crash_data.h"
-#include "vide_buffer.h"
+#include "commun.h"
 
 
 int min2(int a, int b){
