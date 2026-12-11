@@ -109,7 +109,7 @@ void afficher_victimes(Victime* victime){
                 couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                printf("\tVictime n°%d, Femme de %d ans, ", compteur,tampon->age);
                 couleur("31"); //ROUGE
                 printf(" morte\n");
                 couleur("0");
@@ -123,7 +123,7 @@ void afficher_victimes(Victime* victime){
                 couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                printf("\tVictime n°%d, Femme de %d ans, ", compteur,tampon->age);
                 couleur("35"); //MAGENTA
                 printf(" gravement blessee\n");
                 couleur("0");
@@ -137,7 +137,7 @@ void afficher_victimes(Victime* victime){
                 couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                printf("\tVictime n°%d, Femme de %d ans, ", compteur,tampon->age);
                 couleur("33"); //JAUNE
                 printf(" legerement blessee\n");
                 couleur("0");
