@@ -56,7 +56,7 @@ int choix_annee(){
         printf("\nChoisissez une annee (2005-2024) : ");
         verif = scanf("%d%c", &annee, &fin);
         if(verif != 2 || fin != '\n' || annee < 2005 || annee > 2024){
-            if(verif != 0 || fin != '\n'){
+            if(verif == 0 || fin != '\n'){
                 vide_buffer();
             }
             couleur("31");//ROUGE
