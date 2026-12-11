@@ -51,11 +51,13 @@ int choix_annee(){
     int annee = 0;
     int verif;
     do {
-        printf("Choisissez une annee (2005-2024) : ");
+        printf("\nChoisissez une annee (2005-2024) : ");
         verif = scanf("%d", &annee);
         vide_buffer();
         if(verif != 1 || annee < 2005 || annee > 2024){
+            couleur("31");//ROUGE
             printf("Annee invalide.\n");
+            couleur("0");
         }
     } while(verif != 1 || annee < 2005 || annee > 2024);
     return annee;
@@ -68,7 +70,11 @@ void afficher_stats(Annee tab[20], int annee){
     int morts = tab[indice].total_mort;
     int grave = tab[indice].total_blesse_grave;
     int leger = tab[indice].total_blesse_leger;
-    printf("En %d, Il y a eu :\n- %d accidents \n- %d indemnes \n- %d tues \n- %d blesses graves \n- %d blesses leger\n \n", annee , accidents , indemnes, morts, grave , leger);
+    couleur("1");//EN GRAS
+    printf("En %d, Il y a eu :\n",annee);
+    couleur("0");
+    printf("- %d accidents \n- %d indemnes \n- %d tues \n- %d blesses graves \n- %d blesses leger\n ", accidents , indemnes, morts, grave , leger);
+    printf("______________________________________________________________________\n");
 }
 
 
