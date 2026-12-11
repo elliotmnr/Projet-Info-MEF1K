@@ -56,9 +56,11 @@ int main(int argc, char *argv[]){
         while(continuer == 1){
             liste = remplir_liste(fichier, liste);
             menu_age_data(liste);
-            couleur("1");
             do{
-                printf("Voulez-vous observer un autre graphique ?\n1 : Oui\n0 : Non\n");
+                couleur("1");
+                printf("Voulez-vous observer un autre graphique ?\n");
+                couleur("0");
+                printf("1 : Oui\n0 : Non\n");
                 verif = scanf("%d",&continuer);
                 vide_buffer();
                 if(verif!=1 || (continuer > 1 || continuer < 0)){
