@@ -11,7 +11,9 @@ int choix_collision(){
         verif = scanf("%d",&id_collision);
         vide_buffer();
         if(verif != 1 || id_collision <= 0){
+            couleur("31");
             printf("Choix invalide !\n");
+            couleur("0");
             id_collision = -1;
         }
     }while(id_collision <=0);
