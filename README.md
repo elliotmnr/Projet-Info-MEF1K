@@ -1,2 +1,27 @@
 # Projet Informatique Pre-ing 2 Groupe MEF1-K
 
+Application en langage C permettant d'analyser et d'interroger une base de données historique d'accidents de la route au format CSV sur la période **2005–2024**, à travers trois modes de traitement exploitant différentes structures de données (tableaux statiques, listes chaînées et arbres AVL).
+
+---
+
+## Fonctionnalités et modes d'exécution
+
+Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin vers le fichier de données `.csv` :
+
+* **`YEAR_DATA`** : Affiche le bilan statistique d'une année donnée (nombre total d'accidents, indemnes, tués, blessés graves et blessés légers) à partir d'un tableau indexé par année.
+* **`AGE_DATA`** : Analyse la répartition des victimes selon leur tranche d'âge à l'aide d'une liste chaînée.
+* **`CRASH_DATA`** : Permet de rechercher instantanément un accident précis à partir de son année et de son numéro de collision, puis affiche le détail des véhicules impliqués (motif du trajet) et de leurs occupants (sexe, âge, gravité des blessures). Les données sont stockées dans un **arbre AVL** (clé composite `année * 10^8 + id_collision`), chaque nœud pointant vers une liste chaînée de véhicules, contenant elle-même une liste chaînée de victimes.
+
+---
+
+## Architecture du projet
+
+```text
+.
+├── main.c               # Point d'entrée, gestion des arguments et des menus
+├── annee_data.c / .h    # Traitement statistique par année (mode YEAR_DATA)
+├── age_data.c / .h      # Traitement par âge des victimes (mode AGE_DATA)
+├── crash_data.c / .h    # Construction, équilibrage et libération de l'AVL (mode CRASH_DATA)
+├── affichage_crash.c    # Recherche et affichage formaté dans l'AVL
+├── vide_buffer.c / .h   # Fonctions utilitaires de nettoyage de l'entrée standard
+└── Makefile             # Automatisation de la compilation séparée
