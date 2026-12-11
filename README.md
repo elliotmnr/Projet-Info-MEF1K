@@ -25,7 +25,7 @@ Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin v
 ├── affichage_crash.c    # Recherche et affichage formaté dans l'AVL
 ├── vide_buffer.c / .h   # Fonctions utilitaires de nettoyage de l'entrée standard
 └── Makefile             # Automatisation de la compilation séparée
-
+'''
 Prérequis et compilation
 Prérequis
  * Compilateur GCC
@@ -33,18 +33,23 @@ Prérequis
  * Terminal compatible avec les séquences de couleurs ANSI (Linux, macOS, WSL ou Windows Terminal)
 Compiler le projet
 À la racine du dépôt, exécutez simplement :
+'''bash
 make
+'''
 
 Cette commande compile séparément chaque module en fichiers objets (.o) et génère l'exécutable exec.
 Nettoyer les fichiers de compilation
 Pour supprimer les fichiers objets et l'exécutable :
+'''bash
 make clean
-
+'''
 Utilisation
 Lancez l'exécutable en précisant le mode et le fichier .csv en arguments :
+'''bash
 ./exec <MODE> <chemin/vers/fichier.csv>
-
+'''
 Exemples
+'''bash
 # Consulter les statistiques d'une année
 ./exec YEAR_DATA data/accidents.csv
 
@@ -53,12 +58,13 @@ Exemples
 
 # Rechercher un accident précis dans l'arbre AVL
 ./exec CRASH_DATA data/accidents.csv
-
+'''
 Format attendu du fichier CSV
 Le fichier source doit comporter une ligne d'en-tête suivie des enregistrements séparés par des points-virgules (;) selon la structure suivante :
+'''text
 annee;id_collision;id_vehicule;...;type_usager;severite;genre;annee_naissance;motif_trajet
-
-Auteurs
+'''
+Quentin BLAISE, Gabriel REVERSEAU, Elliot MEUNIER
 Projet réalisé dans le cadre du cursus Pré-Ingénieur 2 à CY Tech.
 
 
