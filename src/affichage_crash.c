@@ -7,7 +7,7 @@ int choix_collision(){
     int verif = 0;
     int id_collision = -1;
     do{
-        printf("Quel numéro de collision voulez-vous observer ?\n");
+        printf("Quel numero de collision voulez-vous observer ?\n");
         verif = scanf("%d",&id_collision);
         vide_buffer();
         if(verif != 1 || id_collision <= 0){
@@ -22,7 +22,7 @@ int choix_collision(){
 Accident* rechercher_accident(Accident* a, long cle){
     if(a == NULL){
         couleur("31"); //ROUGE
-        printf("Il n'y a pas d'accident qui ait pour clé : %ld\n",cle);
+        printf("Il n'y a pas d'accident qui ait pour cle : %ld\n",cle);
         couleur("0");
         return NULL; 
     }
