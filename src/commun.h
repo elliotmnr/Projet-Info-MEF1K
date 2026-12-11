@@ -1,5 +1,5 @@
-#ifndef VIDE_BUFFER
-#define VIDE_BUFFER
+#ifndef COMMUN
+#define COMMUN
 #include <stdio.h>
 #define couleur(param) printf("\033[%sm",param) //Pour la couleur
 
