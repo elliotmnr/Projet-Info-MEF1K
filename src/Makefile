@@ -20,7 +20,7 @@ vide_buffer.o : vide_buffer.c vide_buffer.h
 	gcc -c vide_buffer.c -o vide_buffer.o
 
 exec : main.o affichage_crash.o crash_data.o annee_data.o age_data.o vide_buffer.o
-	gcc main.o affichage_crash.o crash_data.o annee_data.o age_data.o vide_buffer.o -o exec
+	gcc main.o affichage_crash.o crash_data.o annee_data.o age_data.o vide_buffer.o -o exec -lm
 
 #effacer les fichiers de compilation
 clean :
