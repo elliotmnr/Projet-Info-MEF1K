@@ -49,6 +49,7 @@ void afficher_vehicule(Vehicule* vehicule){
     tampon = vehicule;
     int compteur = 1;
     while(tampon != NULL){
+        couleur("1");
         if(tampon->but == -1 || tampon->but == 0){
             printf("Vehicule n°%d : type de trajet non renseigne\n", compteur);
         }
@@ -70,7 +71,7 @@ void afficher_vehicule(Vehicule* vehicule){
         else if(tampon->but >= 6){
             printf("Vehicule n°%d : Autre\n", compteur);
         }
-        
+        couleur("0");
         afficher_victimes(tampon->victime);
         
         tampon = tampon->suivant;
