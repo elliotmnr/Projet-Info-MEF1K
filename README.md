@@ -51,13 +51,13 @@ Lancez l'exécutable en précisant le mode et le fichier .csv en arguments :
 Exemples
 ```bash
 # Consulter les statistiques d'une année
-./exec YEAR_DATA data/accidents.csv
+./exec YEAR_DATA fichier.csv
 
 # Analyser les données par âge
-./exec AGE_DATA data/accidents.csv
+./exec AGE_DATA fichier.csv
 
 # Rechercher un accident précis dans l'arbre AVL
-./exec CRASH_DATA data/accidents.csv
+./exec CRASH_DATA fichier.csv
 ```
 Format attendu du fichier CSV
 Le fichier source doit comporter une ligne d'en-tête suivie des enregistrements séparés par des points-virgules (;) selon la structure suivante :
