@@ -26,29 +26,39 @@ Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin v
 ├── vide_buffer.c / .h   # Fonctions utilitaires de nettoyage de l'entrée standard
 └── Makefile             # Automatisation de la compilation séparée
 
-## Prérequis et compilation
-
-# Prérequis
-
- - Compilateur gcc
- - Utilitaire Make
- - Terminal compatible avec les séquences de couleurs ANSI (Linux, macOS, WSL ou Windows Terminal)
-
-# Compiler le projet
-
-A la racine du dépôt, executez simplement :
-
-'''text
+Prérequis et compilation
+Prérequis
+ * Compilateur GCC
+ * Utilitaire Make
+ * Terminal compatible avec les séquences de couleurs ANSI (Linux, macOS, WSL ou Windows Terminal)
+Compiler le projet
+À la racine du dépôt, exécutez simplement :
 make
 
 Cette commande compile séparément chaque module en fichiers objets (.o) et génère l'exécutable exec.
+Nettoyer les fichiers de compilation
+Pour supprimer les fichiers objets et l'exécutable :
+make clean
 
+Utilisation
+Lancez l'exécutable en précisant le mode et le fichier .csv en arguments :
+./exec <MODE> <chemin/vers/fichier.csv>
 
-## Nettoyer les fichiers de compilation
-Pour supprimer les fichiers objets et l'exécutable
+Exemples
+# Consulter les statistiques d'une année
+./exec YEAR_DATA data/accidents.csv
 
+# Analyser les données par âge
+./exec AGE_DATA data/accidents.csv
 
+# Rechercher un accident précis dans l'arbre AVL
+./exec CRASH_DATA data/accidents.csv
 
+Format attendu du fichier CSV
+Le fichier source doit comporter une ligne d'en-tête suivie des enregistrements séparés par des points-virgules (;) selon la structure suivante :
+annee;id_collision;id_vehicule;...;type_usager;severite;genre;annee_naissance;motif_trajet
 
+Auteurs
+Projet réalisé dans le cadre du cursus Pré-Ingénieur 2 à CY Tech.
 
 
