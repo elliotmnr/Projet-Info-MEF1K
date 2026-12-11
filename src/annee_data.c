@@ -47,19 +47,23 @@ void remplir_tableau(FILE* fichier, Annee tab[20]){
     }
 }
 
+
 int choix_annee(){
     int annee = 0;
     int verif;
+    char fin;
     do {
         printf("\nChoisissez une annee (2005-2024) : ");
-        verif = scanf("%d", &annee);
-        vide_buffer();
-        if(verif != 1 || annee < 2005 || annee > 2024){
+        verif = scanf("%d%c", &annee, &fin);
+        if(verif != 2 || fin != '\n' || annee < 2005 || annee > 2024){
+            if(verif != 0 || fin != '\n'){
+                vide_buffer();
+            }
             couleur("31");//ROUGE
             printf("Annee invalide.\n");
             couleur("0");
         }
-    } while(verif != 1 || annee < 2005 || annee > 2024);
+    } while(verif != 2 || annee < 2005 || annee > 2024);
     printf("______________________________________________________________________\n\n");
     return annee;
 }
