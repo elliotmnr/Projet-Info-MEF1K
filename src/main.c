@@ -38,7 +38,9 @@ int main(int argc, char *argv[]){
                 verif = scanf("%d", &continuer);
                 vide_buffer();
                 if(verif != 1 || (continuer !=1 && continuer != 0)){
+                    couleur("31");//ROUGE
                     printf("Choix invalide !\n");
+                    couleur("0");
                     continuer = -1;
                 }
             }while(continuer != 0 && continuer != 1);
