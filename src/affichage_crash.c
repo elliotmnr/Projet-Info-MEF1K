@@ -49,7 +49,7 @@ void afficher_vehicule(Vehicule* vehicule){
     tampon = vehicule;
     int compteur = 1;
     while(tampon != NULL){
-        couleur("1");
+        couleur("1");//EN GRAS
         if(tampon->but == -1 || tampon->but == 0){
             printf("Vehicule n°%d : type de trajet non renseigne\n", compteur);
         }
@@ -159,6 +159,8 @@ void affichage_donnees_avl(Accident* a, long cle){
     if(tampon == NULL){
         return;
     }
+    couleur("1");//EN GRAS
     printf("\nAccident : %ld\n", tampon->cle);
+    couleur("0");
     afficher_vehicule(tampon->vehicule);
 }
