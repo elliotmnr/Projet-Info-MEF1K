@@ -65,6 +65,7 @@ Le fichier source doit comporter une ligne d'en-tête suivie des enregistrements
 annee;id_collision;id_vehicule;...;type_usager;severite;genre;annee_naissance;motif_trajet
 ```
 Quentin BLAISE, Gabriel REVERSEAU, Elliot MEUNIER
+
 Projet réalisé dans le cadre du cursus Pré-Ingénieur 2 à CY Tech.
 
 
