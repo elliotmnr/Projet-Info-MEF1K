@@ -1,4 +1,4 @@
-#include "vide_buffer.h"
+#include "commun.h"
 
 void vide_buffer(){
     while((getchar())!='\n'){
