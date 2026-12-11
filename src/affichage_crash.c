@@ -1,6 +1,8 @@
 #include "crash_data.h"
 #include "vide_buffer.h"
 
+
+
 int choix_collision(){
     int verif = 0;
     int id_collision = -1;
@@ -19,7 +21,9 @@ int choix_collision(){
 
 Accident* rechercher_accident(Accident* a, long cle){
     if(a == NULL){
+        couleur("31"); //ROUGE
         printf("Il n'y a pas d'accident qui ait pour clé : %ld\n",cle);
+        couleur("0");
         return NULL; 
     }
     else if(cle < a->cle){
@@ -36,7 +40,9 @@ Accident* rechercher_accident(Accident* a, long cle){
 
 void afficher_vehicule(Vehicule* vehicule){
     if(vehicule == NULL){
+        couleur("31"); //ROUGE
         printf("Pas de vehicule implique (probleme !)\n");
+        couleur("0");
         return;
     }
     Vehicule* tampon;
@@ -83,34 +89,58 @@ void afficher_victimes(Victime* victime){
     while(tampon != NULL){        
         if(tampon->severite == 1){
             if(tampon->genre == 1){
-                printf("\tVictime n°%d, Homme de %d ans, indemne \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("32"); //VERT
+                printf(" indemne\n");
+                couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Femme de %d ans, indemne \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Femme de %d ans, ", compteur,tampon->age);
+                couleur("32"); //VERT
+                printf(" indemne\n");
+                couleur("0");
             }
         }
         else if(tampon->severite == 2){
             if(tampon->genre == 1){
-                printf("\tVictime n°%d, Homme de %d ans, mort \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("31"); //ROUGE
+                printf(" mort\n");
+                couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Femme de %d ans, morte \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("31"); //ROUGE
+                printf(" morte\n");
+                couleur("0");
             }
         }
         else if(tampon->severite == 3){
             if(tampon->genre == 1){
-                printf("\tVictime n°%d, Homme de %d ans, gravement blesse \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("35"); //MAGENTA
+                printf(" gravement blesse\n");
+                couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Femme de %d ans, gravement blessee \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("35"); //MAGENTA
+                printf(" gravement blessee\n");
+                couleur("0");
             }
         }
         else if(tampon->severite == 4){
             if(tampon->genre == 1){
-                printf("\tVictime n°%d, Homme de %d ans, legerement blesse \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("33"); //JAUNE
+                printf(" legerement blesse\n");
+                couleur("0");
             }
             if(tampon->genre == 2){
-                printf("\tVictime n°%d, Femme de %d ans, legerement blessee \n", compteur,tampon->age);
+                printf("\tVictime n°%d, Homme de %d ans, ", compteur,tampon->age);
+                couleur("33"); //JAUNE
+                printf(" legerement blessee\n");
+                couleur("0");
             }
         }
         tampon = tampon->suivant;
