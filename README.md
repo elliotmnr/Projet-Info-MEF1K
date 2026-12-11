@@ -25,7 +25,7 @@ Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin v
 ├── affichage_crash.c    # Recherche et affichage formaté dans l'AVL
 ├── vide_buffer.c / .h   # Fonctions utilitaires de nettoyage de l'entrée standard
 └── Makefile             # Automatisation de la compilation séparée
-'''
+ˋˋˋ
 Prérequis et compilation
 Prérequis
  * Compilateur GCC
