@@ -48,15 +48,28 @@ int main(int argc, char *argv[]){
         }
     }
 
-/*
     // MODE AGE DATA
-    else if(strcmp(argv[1], "AGE_DATA") == 0){ //A MODIFIER POUR DEMANDER SI L'UTILISATEUR VEUT CONTINUER
+    else if(strcmp(argv[1], "AGE_DATA") == 0){ 
+        int continuer = 1;
         Chainon* liste = NULL;
-        liste = remplir_liste(fichier, liste);
-        menu_age_data(liste);
-        liberer_liste(liste);
+        int verif;
+        while(continuer == 1){
+            liste = remplir_liste(fichier, liste);
+            menu_age_data(liste);
+            couleur("1");
+            do{
+                printf("Voulez-vous observer un autre graphique ?\n1 : Oui\n0 : Non\n");
+                verif = scanf("%d",&continuer);
+                vide_buffer();
+                if(verif!=1 || (continuer > 1 || continuer < 0)){
+                    couleur("31");
+                    printf("Choix invalide, veuillez selectionner à nouveau\n");
+                    couleur("0");
+                }
+            }while(verif!=1 || (continuer > 1 || continuer < 0));
+        }
+            liberer_liste(liste);
     }
-*/
 
     //MODE CRASH DATA
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
