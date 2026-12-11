@@ -16,8 +16,8 @@ annee_data.o : annee_data.c annee_data.h vide_buffer.h
 age_data.o : age_data.c age_data.h vide_buffer.h
 	@gcc -c age_data.c -o age_data.o
 
-vide_buffer.o : vide_buffer.c vide_buffer.h
-	@gcc -c vide_buffer.c -o vide_buffer.o
+commun.o : vide_buffer.c commun.h
+	@gcc -c commun.c -o commun.o
 
 exec : main.o affichage_crash.o crash_data.o annee_data.o age_data.o vide_buffer.o
 	@gcc main.o affichage_crash.o crash_data.o annee_data.o age_data.o vide_buffer.o -o exec -lm
