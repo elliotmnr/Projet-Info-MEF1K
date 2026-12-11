@@ -34,7 +34,7 @@ int main(int argc, char *argv[]){
             annee = choix_annee();
             afficher_stats(tab, annee);
             do{
-                printf("Voulez-vous observer une autre année ?\n1 : OUI\n0 : NON\n");
+                printf("Voulez-vous observer une autre annee ?\n1 : OUI\n0 : NON\n");
                 verif = scanf("%d", &continuer);
                 vide_buffer();
                 if(verif != 1 || (continuer !=1 && continuer != 0)){
