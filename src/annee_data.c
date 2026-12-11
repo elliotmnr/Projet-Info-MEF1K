@@ -60,6 +60,7 @@ int choix_annee(){
             couleur("0");
         }
     } while(verif != 1 || annee < 2005 || annee > 2024);
+    printf("______________________________________________________________________\n");
     return annee;
 }
 
