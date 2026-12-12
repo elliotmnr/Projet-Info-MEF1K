@@ -107,6 +107,12 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 printf(" indemne\n");
                 couleur("0");
             }
+            else{
+                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                couleur("32"); //VERT
+                printf(" indemne\n");
+                couleur("0");
+            }
         }
         else if(tampon->severite == 2){
             if(tampon->genre == 1){
@@ -117,6 +123,12 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
             }
             if(tampon->genre == 2){
                 printf("\tVictime n°%d, Femme de %d ans, ", compteur,tampon->age);
+                couleur("31"); //ROUGE
+                printf(" morte\n");
+                couleur("0");
+            }
+            else{
+                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
                 couleur("31"); //ROUGE
                 printf(" morte\n");
                 couleur("0");
@@ -135,6 +147,12 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 printf(" gravement blessee\n");
                 couleur("0");
             }
+            else{
+                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                couleur("35"); //MAGENTA
+                printf(" gravement blesse\n");
+                couleur("0");
+            }
         }
         else if(tampon->severite == 4){
             if(tampon->genre == 1){
@@ -147,6 +165,12 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 printf("\tVictime n°%d, Femme de %d ans, ", compteur,tampon->age);
                 couleur("33"); //JAUNE
                 printf(" legerement blessee\n");
+                couleur("0");
+            }
+            else{
+                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                couleur("33"); //JAUNE
+                printf(" legerement blesse\n");
                 couleur("0");
             }
         }
