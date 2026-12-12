@@ -94,9 +94,8 @@ int main(int argc, char *argv[]){
                 id_collision = choix_collision();
 
                 cle = (((long)annee)*100000000) + ((long)id_collision);
-
+                affichage_donnees_avl(a, cle); //Parcours de l'AVL et selection des bonnes informations
                 do{
-                    affichage_donnees_avl(a, cle); //Parcours de l'AVL et selection des bonnes informations
                     printf("\nVoulez-vous observer un autre accident ?\n1 : Oui\n0 : Non\n");
                     verif = scanf("%d", &continuer);
                     vide_buffer();
