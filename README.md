@@ -9,7 +9,7 @@ Application en langage C permettant d'analyser et d'interroger une base de donn�
 Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin vers le fichier de données `.csv` :
 
 * **`YEAR_DATA`** : Affiche le bilan statistique d'une année donnée (nombre total d'accidents, indemnes, tués, blessés graves et blessés légers) à partir d'un tableau indexé par année.
-* **`AGE_DATA`** : Analyse la répartition des victimes selon leur tranche d'âge à l'aide d'une liste chaînée.
+**`AGE_DATA`** : Analyse la répartition par âge des personnes impliquées dans les accidents à l'aide d'une liste chaînée triée. Ce mode propose des filtres par genre et par type d'usager (conducteurs, passagers et piétons), ainsi que trois types de graphiques : répartition simple, pyramide des âges et comparaison des types d'usagers. L'utilisateur peut choisir une précision âge par âge ou par tranches de 5 ou 10 ans.
 * **`CRASH_DATA`** : Permet de rechercher instantanément un accident précis à partir de son année et de son numéro de collision, puis affiche le détail des véhicules impliqués (motif du trajet) et de leurs occupants (sexe, âge, gravité des blessures). Les données sont stockées dans un **arbre AVL** (clé composite `année * 10^8 + id_collision`), chaque nœud pointant vers une liste chaînée de véhicules, contenant elle-même une liste chaînée de victimes.
 
 ---
@@ -18,13 +18,17 @@ Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin v
 
 ```text
 .
-├── main.c               # Point d'entrée, gestion des arguments et des menus
-├── annee_data.c / .h    # Traitement statistique par année (mode YEAR_DATA)
-├── age_data.c / .h      # Traitement par âge des victimes (mode AGE_DATA)
-├── crash_data.c / .h    # Construction, équilibrage et libération de l'AVL (mode CRASH_DATA)
-├── affichage_crash.c    # Recherche et affichage formaté dans l'AVL
-├── vide_buffer.c / .h   # Fonctions utilitaires de nettoyage de l'entrée standard
-└── Makefile             # Automatisation de la compilation séparée
+├── src/
+│   ├── main.c
+│   ├── annee_data.c / .h
+│   ├── age_data.c / .h
+│   ├── crash_data.c / .h
+│   ├── affichage_crash.c
+│   ├── commun.c / .h
+│   └── Makefile
+├── README.md
+├── Projet_Crash_Tech_v1.0.pdf
+└── Rapport de projet info MEF1-K.pdf
 ```
 Prérequis et compilation
 Prérequis
@@ -34,6 +38,7 @@ Prérequis
 Compiler le projet
 À la racine du dépôt, exécutez simplement :
 ```bash
+cd src
 make
 ```
 
@@ -62,7 +67,7 @@ Exemples
 Format attendu du fichier CSV
 Le fichier source doit comporter une ligne d'en-tête suivie des enregistrements séparés par des points-virgules (;) selon la structure suivante :
 ```text
-annee;id_collision;id_vehicule;...;type_usager;severite;genre;annee_naissance;motif_trajet
+annee;id_collision;id_vehicule;localisation;type_usager;severite;genre;annee_naissance;motif_trajet
 ```
 Quentin BLAISE, Gabriel REVERSEAU, Elliot MEUNIER
 
