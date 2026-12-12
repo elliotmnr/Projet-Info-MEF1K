@@ -3,7 +3,7 @@
 
 
 
-int choix_collision(){
+int choix_collision(){ //Demande a l'utilisateur un nombre qui correspond a l'id_collision
     int verif = 0;
     int id_collision = -1;
     char fin;
@@ -24,7 +24,7 @@ int choix_collision(){
     return id_collision;
 }
 
-Accident* rechercher_accident(Accident* a, long cle){
+Accident* rechercher_accident(Accident* a, long cle){ //On parcours l'AVL pour trouver l'accident a partir de sa cle s'il existe
     if(a == NULL){
         couleur("31"); //ROUGE
         printf("Il n'y a pas d'accident qui ait pour cle : %ld\n",cle);
@@ -43,7 +43,7 @@ Accident* rechercher_accident(Accident* a, long cle){
 }
 
 
-void afficher_vehicule(Vehicule* vehicule){
+void afficher_vehicule(Vehicule* vehicule){ //Affichage du vehicule avec les victimes qu'il contient
     if(vehicule == NULL){
         couleur("31"); //ROUGE
         printf("Pas de vehicule implique (probleme !)\n");
@@ -56,36 +56,36 @@ void afficher_vehicule(Vehicule* vehicule){
     while(tampon != NULL){
         couleur("1");//EN GRAS
         printf("\n");
-        if(tampon->but == -1 || tampon->but == 0){
+        if(tampon->but == -1 || tampon->but == 0){                            //Si le vehicule n'a pas de purpose renseigne
             printf("Vehicule n°%d : type de trajet non renseigne\n", compteur);
         }
-        else if(tampon->but == 1){
+        else if(tampon->but == 1){                                            //Si le vehicule fait du DOMICILE-TRAVAIL
             printf("Vehicule n°%d : Domicile - Travail\n", compteur);
         }
-        else if(tampon->but == 2){
+        else if(tampon->but == 2){                                            //Si le vehicule fait du DOMICILE-ECOLE
             printf("Vehicule n°%d : Domicile - Ecole\n", compteur);
         }
-        else if(tampon->but == 3){
+        else if(tampon->but == 3){                                            //Si le vehicule va faire des courses
             printf("Vehicule n°%d : Courses\n", compteur);
         }
-        else if(tampon->but == 4){
+        else if(tampon->but == 4){                                            //Si le vehicule fait un deplacement pro
             printf("Vehicule n°%d : Deplacement professionnel\n", compteur);
         }
-        else if(tampon->but == 5){
+        else if(tampon->but == 5){                                            //Si le vehicule va en LOISIR
             printf("Vehicule n°%d : Loisirs\n", compteur);
         }
-        else if(tampon->but >= 6){
+        else if(tampon->but >= 6){                                            //Si le vehicule fait autre chose
             printf("Vehicule n°%d : Autre\n", compteur);
         }
-        couleur("0");
-        afficher_victimes(tampon->victime);
+        couleur("0");//NORMAL
+        afficher_victimes(tampon->victime);              //On affiche toutes les victimes de ce vehicule
         
-        tampon = tampon->suivant;
+        tampon = tampon->suivant;                        //On passe au vehicule suivant
         compteur++;
     }
 }
 
-void afficher_victimes(Victime* victime){
+void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du vehicule
     if(victime == NULL){
         printf("\tPas de victime dans le vehicule (probleme !)\n");
     }
@@ -159,7 +159,7 @@ void afficher_victimes(Victime* victime){
 
 
 
-void affichage_donnees_avl(Accident* a, long cle){
+void affichage_donnees_avl(Accident* a, long cle){ //Fonction principale pour afficher les vehicules avec leurs victimes
     Accident* tampon;
     tampon = rechercher_accident(a, cle);
     if(tampon == NULL){
