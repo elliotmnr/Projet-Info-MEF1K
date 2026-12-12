@@ -1,7 +1,7 @@
 #include "annee_data.h"
 #include "commun.h"
 
-void initialisation_tab(Annee tab[20]){
+void initialisation_tab(Annee tab[20]){ //Fonction qui initilalise le tableau principale pour le focntionnement du programme
     for(int i=0; i<20 ; i++){
             tab[i].annee = i+2005;
             tab[i].total_accident = 0;
@@ -13,7 +13,7 @@ void initialisation_tab(Annee tab[20]){
 }
 
 
-void remplir_tableau(FILE* fichier, Annee tab[20]){
+void remplir_tableau(FILE* fichier, Annee tab[20]){ //Fonction qui remplit un tableau avec le code
     int c;
     int indice;
     int max_id[20] = {0};
@@ -80,7 +80,7 @@ void remplir_tableau(FILE* fichier, Annee tab[20]){
 }
 
 
-int choix_annee(){
+int choix_annee(){ //Menu user pour lui demande quelle annee il veut regarder
     int annee = 0;
     int verif;
     char fin ='\0';
@@ -100,7 +100,7 @@ int choix_annee(){
     return annee;
 }
 
-void afficher_stats(Annee tab[20], int annee){
+void afficher_stats(Annee tab[20], int annee){ //Affichage
     int indice = annee - 2005;
     int accidents = tab[indice].total_accident;
     int indemnes = tab[indice].total_indemne;
@@ -117,7 +117,7 @@ void afficher_stats(Annee tab[20], int annee){
 
 
 
-int min_annee(Annee tab[20], int res){
+int min_annee(Annee tab[20], int res){ //Bonus min 
     int min;
     int annee_min = 0;
     if(res == 1){
@@ -169,7 +169,7 @@ int min_annee(Annee tab[20], int res){
 }
 
 
-int max_annee(Annee tab[20], int res){
+int max_annee(Annee tab[20], int res){ //Bonus max
     int max = 0;
     int annee_max = 0;
     if(res == 1){
@@ -215,7 +215,7 @@ int max_annee(Annee tab[20], int res){
     return annee_max + 2005;
 }
 
-void afficher_extremums(Annee tab[20]){
+void afficher_extremums(Annee tab[20]){ //Affichage 
     int res;
     int verif;
     printf("Voulez-vous voir la pire et la meilleure annee ?\n");
