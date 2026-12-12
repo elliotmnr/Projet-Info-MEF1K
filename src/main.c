@@ -9,7 +9,7 @@ int main(int argc, char *argv[]){
     if(argc != 3){
         couleur("31"); //ROUGE
         printf("Utilisation : %s <mode> <fichier>\n", argv[0]);
-        couleur("0");
+        couleur("0"); //NORMAL
         return 1;
     }
     FILE* fichier = NULL;
@@ -17,7 +17,7 @@ int main(int argc, char *argv[]){
     if(fichier == NULL){
         couleur("31"); //ROUGE
         printf("Erreur d'ouverture du fichier\n");
-        couleur("0");
+        couleur("0");  //NORMAL
         return 1;
     }
 
@@ -28,11 +28,11 @@ int main(int argc, char *argv[]){
         int continuer = 1;
         int verif = 0;
         Annee tab[20];
-        initialisation_tab(tab);
-        remplir_tableau(fichier, tab);
+        initialisation_tab(tab); //Creation du tableau de 20 cases
+        remplir_tableau(fichier, tab); //Lecture du fichier et insertion de chaque annee dans le tableau
         while(continuer == 1){
             annee = choix_annee();
-            afficher_stats(tab, annee);
+            afficher_stats(tab, annee); //Affichage des statistiques de l'annee choisie et possiblement des extremums
             do{
                 printf("\nVoulez-vous observer une autre annee ?\n1 : Oui\n0 : Non\n");
                 verif = scanf("%d", &continuer);
@@ -40,7 +40,7 @@ int main(int argc, char *argv[]){
                 if(verif != 1 || (continuer !=1 && continuer != 0)){
                     couleur("31");//ROUGE
                     printf("Choix invalide !\n");
-                    couleur("0");
+                    couleur("0"); //NORMAL
                     continuer = -1;
                 }
             }while(continuer != 0 && continuer != 1);
@@ -83,7 +83,7 @@ int main(int argc, char *argv[]){
         int continuer = 1;
         
         Accident* a = NULL;
-        a = remplir_AVL(a, fichier);
+        a = remplir_AVL(a, fichier); //Fonction principale qui cree l'AVL en l'equilibrant
         if(a == NULL){
             printf("Aucun accident dans le fichier :(\n");
         }
@@ -96,18 +96,20 @@ int main(int argc, char *argv[]){
                 cle = (((long)annee)*100000000) + ((long)id_collision);
 
                 do{
-                    affichage_donnees_avl(a, cle);
+                    affichage_donnees_avl(a, cle); //Parcours de l'AVL et selection des bonnes informations
                     printf("\nVoulez-vous observer un autre accident ?\n1 : Oui\n0 : Non\n");
                     verif = scanf("%d", &continuer);
                     vide_buffer();
                     if(verif != 1 || (continuer !=1 && continuer != 0)){
+                        couleur("31"); //ROUGE
                         printf("Choix invalide !\n");
+                        couleur("0"); //NORMAL
                         continuer = -1;
                     }
                 }while(continuer != 0 && continuer != 1);
 
             }
-            liberer_AVL(a);
+            liberer_AVL(a); //On free toutes les instances de l'AVL (victimes puis vehicules puis accidents)
         }
     }
 
@@ -115,9 +117,9 @@ int main(int argc, char *argv[]){
     else {
         couleur("31"); //ROUGE
         printf("Mode inconnu : %s\n", argv[1]);
-        couleur("0");
+        couleur("0"); //NORMAL
     }
 
-    fclose(fichier);
+    fclose(fichier); //Fermeture du fichier
     return 0;
 }
