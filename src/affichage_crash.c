@@ -6,7 +6,7 @@
 int choix_collision(){ //Demande a l'utilisateur un nombre qui correspond a l'id_collision
     int verif = 0;
     int id_collision = -1;
-    char fin;
+    char fin = '\n';
     do{
         printf("Quel numero de collision voulez-vous observer ?\n");
         verif = scanf("%d%c",&id_collision, &fin);
