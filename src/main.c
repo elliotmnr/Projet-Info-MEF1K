@@ -52,9 +52,9 @@ int main(int argc, char *argv[]){
     else if(strcmp(argv[1], "AGE_DATA") == 0){ 
         int continuer = 1;
         Chainon* liste = NULL;
+        liste = remplir_liste(fichier, liste);
         int verif;
         while(continuer == 1){
-            liste = remplir_liste(fichier, liste);
             menu_age_data(liste);
             do{
                 couleur("1");
@@ -94,8 +94,9 @@ int main(int argc, char *argv[]){
                 id_collision = choix_collision();
 
                 cle = (((long)annee)*100000000) + ((long)id_collision);
-                affichage_donnees_avl(a, cle); //Parcours de l'AVL et selection des bonnes informations
+
                 do{
+                    affichage_donnees_avl(a, cle); //Parcours de l'AVL et selection des bonnes informations
                     printf("\nVoulez-vous observer un autre accident ?\n1 : Oui\n0 : Non\n");
                     verif = scanf("%d", &continuer);
                     vide_buffer();
