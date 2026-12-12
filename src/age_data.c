@@ -16,7 +16,7 @@ Chainon* ajouter_age(Chainon* liste, int age){ //Fonction qui ajoute dans une li
         printf("Erreur allocation Chainon AGE_DATA\n");
         exit(4);
     }
-    nouveau->age = age;
+    nouveau->age = age; // On initialise tout les compteurs à zero
     nouveau->homme_conducteur = 0;
     nouveau->homme_passager = 0;
     nouveau->homme_pieton = 0;
@@ -42,7 +42,7 @@ int existe(Chainon* liste, int age){ //Fonction qui renvoit 1 si chainon age pre
     return 0;
 }
 
-void mettre_a_jour(Chainon* liste, int choix_genre, int choix_usager, int age){ //Fonction qui mets à jour le chainon selectionner. Elle va lui ajouter au compteur les 
+void mettre_a_jour(Chainon* liste, int choix_genre, int choix_usager, int age){ //Fonction qui mets à jour le chainon selectionner. Elle va lui ajouter au compteur les genres et les types selectionnées
     Chainon* temp = liste;
     while(temp != NULL && temp->age < age){
         temp = temp->suivant;
@@ -75,14 +75,14 @@ void mettre_a_jour(Chainon* liste, int choix_genre, int choix_usager, int age){ 
     }
 }
 
-Chainon* remplir_liste(FILE* fichier, Chainon* liste){
+Chainon* remplir_liste(FILE* fichier, Chainon* liste){ //Fonction qui lit le fichier et qui remplit et construit la liste chainee avec les ages
     int c;
     Ligne_age ligne;
     while((c = fgetc(fichier)) != '\n' && c != EOF){
     }
-    while(fscanf(fichier,"%d;%*d;%*[^;];%*d;%d;%*d;%d;%d;%*d", &ligne.annee, &ligne.user_type, &ligne.gender, &ligne.birth) == 4){
+    while(fscanf(fichier,"%d;%*d;%*[^;];%*d;%d;%*d;%d;%d;%*d", &ligne.annee, &ligne.user_type, &ligne.gender, &ligne.birth) == 4){ //Lit chaque ligne
         int age = ligne.annee - ligne.birth;   
-        if(ligne.birth > 0 && age >= 0 && (ligne.gender == 1 || ligne.gender == 2) && ligne.user_type >= 1 && ligne.user_type <= 3){
+        if(ligne.birth > 0 && age >= 0 && (ligne.gender == 1 || ligne.gender == 2) && ligne.user_type >= 1 && ligne.user_type <= 3){ //On ne garde que les lignes qui correspondent bien
             if(existe(liste, age) == 0){
                 liste = ajouter_age(liste, age);
             }
@@ -119,7 +119,7 @@ void calculer_effectifs(Chainon* temp, int choix_genre, int choix_usager, int* n
     }
 }
 
-void afficher_age_tranche(int debut, int fin){
+void afficher_age_tranche(int debut, int fin){ //Fonction qui permet de faire dans les graphiques ca : || 10 - 15 || par exemple
     if(debut==fin){
         printf("|| %3d     ||",debut);
     }else{
@@ -127,7 +127,7 @@ void afficher_age_tranche(int debut, int fin){
     }
 }
 
-void init_graphique(int choix_usager, int choix_precision){
+void init_graphique(int choix_usager, int choix_precision){ //C'est toute la présentation et de la légende du graphique de la pyramide des ages
     couleur("1");
     printf("\n========== PYRAMIDE DES AGES ==========\n");
     printf("Repartition des personnes impliquees dans les accidents\n");
@@ -159,7 +159,7 @@ void init_graphique(int choix_usager, int choix_precision){
     printf("%59s    %-6s  %-11s", "Hommes (%)", "AGE", "Femmes (%)\n");
 }
 
-void affichage_pyramide_ages(int debut, int fin, int nb_homme, int nb_femme, int total, int choix_precision){
+void affichage_pyramide_ages(int debut, int fin, int nb_homme, int nb_femme, int total, int choix_precision){ //Permet de faire le graphique en pyramide des ages
     if(total == 0){
         return;
     }
@@ -200,7 +200,7 @@ void affichage_pyramide_ages(int debut, int fin, int nb_homme, int nb_femme, int
     couleur("0");
 }
 
-void init_graphique_simple(int choix_genre, int choix_usager){
+void init_graphique_simple(int choix_genre, int choix_usager){ //C'est toute la présentation et de la légende du graphique simple
     couleur("1");
     printf("\n========== REPARTITION PAR AGE ==========\n");
     printf("Repartition des personnes impliquees dans les accidents\n");
@@ -230,7 +230,7 @@ void init_graphique_simple(int choix_genre, int choix_usager){
     printf("%8s\n","AGE");
 }
 
-void affichage_graphique_simple(int debut, int fin, int total, int nb_type_selec){
+void affichage_graphique_simple(int debut, int fin, int total, int nb_type_selec){ //Permet de faire le graphique simple
     if(total == 0){
         return;
     }
@@ -253,7 +253,7 @@ void affichage_graphique_simple(int debut, int fin, int total, int nb_type_selec
 }
 
 
-void init_graphique_usagers(int choix_genre, int choix_precision){
+void init_graphique_usagers(int choix_genre, int choix_precision){ //C'est toute la présentation et de la légende du graphique des usagers
     couleur("1");
     printf("\n========== REPARTITION PAR TYPE D'USAGER ==========\n");
     printf("Repartition des personnes impliquees dans les accidents\n");
@@ -333,7 +333,7 @@ void affichage_graphique_usagers(int debut, int fin, int total, int nb_conducteu
     couleur("0");
 }
 
-void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision){
+void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision){ //Permet de faire le graphique des usagers
     Chainon* temp = liste;
     int total = 0;
     int nb_homme, nb_femme;
@@ -498,7 +498,7 @@ void menu_age_data(Chainon* liste){ //Fonction d'affichage du menu interface uti
 }
 
 
-void liberer_liste(Chainon* liste){
+void liberer_liste(Chainon* liste){ //Libere toute la chainee
     Chainon* temp;
     while(liste != NULL){
         temp = liste;
