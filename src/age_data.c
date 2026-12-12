@@ -1,4 +1,5 @@
 #include "age_data.h"
+#include "commun.h"
 
 Chainon* ajouter_age(Chainon* liste, int age){ //Fonction qui ajoute dans une liste chainee un nouveau chainon age
     Chainon* temp = liste;
@@ -28,12 +29,6 @@ Chainon* ajouter_age(Chainon* liste, int age){ //Fonction qui ajoute dans une li
     }
     precedent->suivant = nouveau;
     return liste;
-}
-
-void vide_buffer1(){ 
-    int c;
-    while((c = getchar()) != '\n' && c != EOF){
-    }
 }
 
 int existe(Chainon* liste, int age){ //Fonction qui renvoit 1 si chainon age present, 0 sinon
@@ -257,13 +252,6 @@ void affichage_graphique_simple(int debut, int fin, int total, int nb_type_selec
     couleur("0");
 }
 
-void fin_graphique_barre(){
-    printf("          ");
-    for(int i = 0; i <= 30; i += 5){
-        printf("%-10d", i);
-    }
-    printf("\n");
-}
 
 void init_graphique_usagers(int choix_genre, int choix_precision){
     couleur("1");
@@ -280,16 +268,18 @@ void init_graphique_usagers(int choix_genre, int choix_precision){
     }
     if(choix_precision == 1){
         printf("Precision : Age par age\n");
+        printf("Echelle : 1 %% = 5 blocs\n");
     }
     else if(choix_precision == 2){
         printf("Precision : Tranches de 5 ans\n");
+        printf("Echelle : 1 %% = 2 blocs\n");
     }
     else if(choix_precision == 3){
         printf("Precision : Tranches de 10 ans\n");
+        printf("Echelle : 1 %% = 1 bloc\n");
     }
     couleur("0");
     printf("\nLegende :\n");
-    printf("Echelle : 1 %% = 2 blocs\n");
     couleur("44");
     printf("Conducteurs ");
     couleur("46");
@@ -438,7 +428,7 @@ void menu_age_data(Chainon* liste){ //Fonction d'affichage du menu interface uti
         if(verif == EOF){
             return;
         }
-        vide_buffer1();
+        vide_buffer();
         if(verif != 1 || choix_genre < 0 || choix_genre > 3){
             couleur("31");
             printf("Choix du genre invalide, veuillez selectionner a nouveau\n");
@@ -459,7 +449,7 @@ void menu_age_data(Chainon* liste){ //Fonction d'affichage du menu interface uti
         if(verif == EOF){
             return;
         }
-        vide_buffer1();
+        vide_buffer();
         if(verif != 1 || choix_usager < 1 || choix_usager > 4){
             couleur("31");
             printf("Choix du type d'usagers invalide, veuillez selectionner a nouveau\n");
@@ -480,7 +470,7 @@ void menu_age_data(Chainon* liste){ //Fonction d'affichage du menu interface uti
         if(verif == EOF){
             return;
         }
-        vide_buffer1();
+        vide_buffer();
         if(verif != 1 || choix_graphique < 1 || choix_graphique > 3 || (choix_graphique==2 && choix_genre != 3) || (choix_graphique == 3 && choix_usager != 4)){
             couleur("31");
             printf("Choix du type de graphique invalide, veuillez selectionner a nouveau\n");
@@ -497,7 +487,7 @@ void menu_age_data(Chainon* liste){ //Fonction d'affichage du menu interface uti
         if(verif == EOF){
             return;
         }
-        vide_buffer1();
+        vide_buffer();
         if(verif != 1 || choix_precision < 1 || choix_precision > 3){
             couleur("31");
             printf("Choix de la precision invalide, veuillez selectionner a nouveau\n");
