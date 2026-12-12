@@ -108,7 +108,7 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 couleur("0");
             }
             else{
-                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                printf("\tVictime n°%d, genre non renseigne, ", compteur);
                 couleur("32"); //VERT
                 printf(" indemne\n");
                 couleur("0");
@@ -128,7 +128,7 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 couleur("0");
             }
             else{
-                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                printf("\tVictime n°%d, genre non renseigne, ",compteur);
                 couleur("31"); //ROUGE
                 printf(" morte\n");
                 couleur("0");
@@ -148,7 +148,7 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 couleur("0");
             }
             else{
-                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                printf("\tVictime n°%d, genre non renseigne, ", compteur);
                 couleur("35"); //MAGENTA
                 printf(" gravement blesse\n");
                 couleur("0");
@@ -168,7 +168,7 @@ void afficher_victimes(Victime* victime){ //On affiche toutes les victimes du ve
                 couleur("0");
             }
             else{
-                printf("\tVictime n°%d, genre non renseigne, %d ans, " compteur,tampon->age);
+                printf("\tVictime n°%d, genre non renseigne, ", compteur);
                 couleur("33"); //JAUNE
                 printf(" legerement blesse\n");
                 couleur("0");
