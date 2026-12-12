@@ -9,7 +9,7 @@ Application en langage C permettant d'analyser et d'interroger une base de donn�
 Le programme prend en argument le mode d'analyse souhaité ainsi que le chemin vers le fichier de données `.csv` :
 
 * **`YEAR_DATA`** : Affiche le bilan statistique d'une année donnée (nombre total d'accidents, indemnes, tués, blessés graves et blessés légers) à partir d'un tableau indexé par année.
-**`AGE_DATA`** : Analyse la répartition par âge des personnes impliquées dans les accidents à l'aide d'une liste chaînée triée. Ce mode propose des filtres par genre et par type d'usager (conducteurs, passagers et piétons), ainsi que trois types de graphiques : répartition simple, pyramide des âges et comparaison des types d'usagers. L'utilisateur peut choisir une précision âge par âge ou par tranches de 5 ou 10 ans.
+* **`AGE_DATA`** : Analyse la répartition par âge des personnes impliquées dans les accidents à l'aide d'une liste chaînée triée. Ce mode propose des filtres par genre et par type d'usager (conducteurs, passagers et piétons), ainsi que trois types de graphiques : répartition simple, pyramide des âges et comparaison des types d'usagers. L'utilisateur peut choisir une précision âge par âge ou par tranches de 5 ou 10 ans.
 * **`CRASH_DATA`** : Permet de rechercher instantanément un accident précis à partir de son année et de son numéro de collision, puis affiche le détail des véhicules impliqués (motif du trajet) et de leurs occupants (sexe, âge, gravité des blessures). Les données sont stockées dans un **arbre AVL** (clé composite `année * 10^8 + id_collision`), chaque nœud pointant vers une liste chaînée de véhicules, contenant elle-même une liste chaînée de victimes.
 
 ---
