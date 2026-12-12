@@ -30,7 +30,6 @@ typedef struct{
 }Ligne_age;
 
 Chainon* ajouter_age(Chainon* liste, int age);
-void vide_buffer1(void);
 int existe(Chainon* liste, int age);
 void mettre_a_jour(Chainon* liste, int choix_genre, int choix_usager, int age);
 Chainon* remplir_liste(FILE* fichier, Chainon* liste);
