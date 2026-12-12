@@ -11,8 +11,7 @@ int choix_collision(){ //Demande a l'utilisateur un nombre qui correspond a l'id
         printf("Quel numero de collision voulez-vous observer ?\n");
         verif = scanf("%d%c",&id_collision, &fin);
         if(verif == EOF){
-            continuer = 0;
-            break;
+            exit(0);
         }
         if(verif != 2 || fin != '\n' || id_collision <= 0 || id_collision >= 2000000){
             if(verif <= 0 || fin != '\n'){

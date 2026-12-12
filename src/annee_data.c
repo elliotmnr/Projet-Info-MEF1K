@@ -88,8 +88,7 @@ int choix_annee(){ //Menu user pour lui demande quelle annee il veut regarder
         printf("\nChoisissez une annee (2005-2024) : ");
         verif = scanf("%d%c", &annee, &fin);
         if(verif == EOF){
-            continuer = 0;
-            break;
+            exit(0);
         }
         if(verif != 2 || fin != '\n' || annee < 2005 || annee > 2024){
             if(verif == 0 || fin != '\n'){
@@ -227,8 +226,7 @@ void afficher_extremums(Annee tab[20]){ //Affichage
     do{
         verif = scanf("%d", &res);
         if(verif == EOF){
-            continuer = 0;
-            break;
+            exit(0);
         }
         vide_buffer();
         
@@ -248,6 +246,9 @@ void afficher_extremums(Annee tab[20]){ //Affichage
         
         do{
             verif = scanf("%d", &res);
+            if(verif==EOF){
+                return;
+            }
             vide_buffer();
 
             if(verif != 1 || (res < 1 || res > 5)){
