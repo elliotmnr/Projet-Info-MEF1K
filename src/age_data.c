@@ -333,7 +333,7 @@ void affichage_graphique_usagers(int debut, int fin, int total, int nb_conducteu
     couleur("0");
 }
 
-void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision){ //Permet de faire le graphique des usagers
+void afficher_age_data(Chainon* liste, int choix_genre, int choix_usager, int choix_graphique, int choix_precision){ // Calcule les effectifs, regroupe les ages par tranches et affiche le graphique selectionne.
     Chainon* temp = liste;
     int total = 0;
     int nb_homme, nb_femme;
