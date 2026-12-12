@@ -13,24 +13,53 @@ void initialisation_tab(Annee tab[20]){
 }
 
 
-
 void remplir_tableau(FILE* fichier, Annee tab[20]){
     int c;
     int indice;
-    if (fichier == NULL) {
+    int max_id[20] = {0};
+    int* deja_vu[20];
+    Ligne ligne;
+    if(fichier == NULL){
         printf("Erreur lors de l'ouverture du fichier.\n");
         exit(4);
     }
-    Ligne ligne;
     while((c = fgetc(fichier)) != '\n' && c != EOF){
     }
-    while(fscanf(fichier,"%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &(ligne.annee), &(ligne.id_collision), &(ligne.severite)) == 3){
-        indice = ligne.annee-2005;
+    while(fscanf(fichier,"%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &ligne.annee, &ligne.id_collision, &ligne.severite) == 3){
+        if(ligne.annee >= 2005 && ligne.annee <= 2024){
+            indice = ligne.annee - 2005;
+            if(ligne.id_collision > max_id[indice]){
+                max_id[indice] = ligne.id_collision;
+            }
+        }
+    }
+    for(int i = 0; i < 20; i++){
+        deja_vu[i] = malloc((max_id[i] + 1) * sizeof(int));
+        if(deja_vu[i] == NULL){
+            printf("Erreur allocation\n");
+            exit(5);
+        }
+        for(int j = 0; j <= max_id[i]; j++){
+            deja_vu[i][j] = 0;
+        }
+    }
+    rewind(fichier);
+    while((c = fgetc(fichier)) != '\n' && c != EOF){
+    }
+    while(fscanf(fichier,"%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d",
+        &ligne.annee, &ligne.id_collision, &ligne.severite) == 3){
         if(ligne.annee < 2005 || ligne.annee > 2024){
             continue;
         }
-        if(tab[indice].total_accident < ligne.id_collision){  //On cherche le max des idientifiants par année.
-            tab[indice].total_accident = ligne.id_collision;
+        indice = ligne.annee - 2005;
+        if(ligne.id_collision < 0 ||
+           ligne.id_collision > max_id[indice]){
+            printf("Identifiant invalide\n");
+            exit(4);
+        }
+        if(deja_vu[indice][ligne.id_collision] == 0){
+            tab[indice].total_accident++;
+            deja_vu[indice][ligne.id_collision] = 1;
         }
         if(ligne.severite == 1){
             tab[indice].total_indemne++;
@@ -45,13 +74,16 @@ void remplir_tableau(FILE* fichier, Annee tab[20]){
             tab[indice].total_blesse_leger++;
         }
     }
+    for(int i = 0; i < 20; i++){
+        free(deja_vu[i]);
+    }
 }
 
 
 int choix_annee(){
     int annee = 0;
     int verif;
-    char fin;
+    char fin ='\0';
     do {
         printf("\nChoisissez une annee (2005-2024) : ");
         verif = scanf("%d%c", &annee, &fin);
@@ -63,7 +95,7 @@ int choix_annee(){
             printf("Annee invalide.\n");
             couleur("0");
         }
-    } while(verif != 2 || annee < 2005 || annee > 2024);
+    } while(verif != 2 || fin!= '\n' || annee < 2005 || annee > 2024);
     printf("______________________________________________________________________\n\n");
     return annee;
 }
@@ -87,10 +119,10 @@ void afficher_stats(Annee tab[20], int annee){
 
 int min_annee(Annee tab[20], int res){
     int min;
-    int annee_min = 2005;
+    int annee_min = 0;
     if(res == 1){
         min = tab[0].total_accident;
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_accident < min){
                 min = tab[i].total_accident;
                 annee_min = i;
@@ -99,7 +131,7 @@ int min_annee(Annee tab[20], int res){
     }
     else if(res == 2){
         min = tab[0].total_mort;
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_mort < min){
                 min = tab[i].total_mort;
                 annee_min = i;
@@ -108,7 +140,7 @@ int min_annee(Annee tab[20], int res){
     }
     else if(res == 3){
         min = tab[0].total_indemne;
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_indemne < min){
                 min = tab[i].total_indemne;
                 annee_min = i;
@@ -117,7 +149,7 @@ int min_annee(Annee tab[20], int res){
     }
     else if(res == 4){
         min = tab[0].total_blesse_leger;
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_blesse_leger < min){
                 min = tab[i].total_blesse_leger;
                 annee_min = i;
@@ -126,7 +158,7 @@ int min_annee(Annee tab[20], int res){
     }
     else if(res == 5){
         min = tab[0].total_blesse_grave;
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_blesse_grave < min){
                 min = tab[i].total_blesse_grave;
                 annee_min = i;
@@ -139,9 +171,9 @@ int min_annee(Annee tab[20], int res){
 
 int max_annee(Annee tab[20], int res){
     int max = 0;
-    int annee_max = 2005;
+    int annee_max = 0;
     if(res == 1){
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_accident > max){
                 max = tab[i].total_accident;
                 annee_max = i;
@@ -149,7 +181,7 @@ int max_annee(Annee tab[20], int res){
         }
     }
     else if(res == 2){
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_mort > max){
                 max = tab[i].total_mort;
                 annee_max = i;
@@ -157,7 +189,7 @@ int max_annee(Annee tab[20], int res){
         }
     }
     else if(res == 3){
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_indemne > max){
                 max = tab[i].total_indemne;
                 annee_max = i;
@@ -165,7 +197,7 @@ int max_annee(Annee tab[20], int res){
         }
     }
     else if(res == 4){
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_blesse_leger > max){
                 max = tab[i].total_blesse_leger;
                 annee_max = i;
@@ -173,7 +205,7 @@ int max_annee(Annee tab[20], int res){
         }
     }
     else if(res == 5){
-        for(int i = 1; i<20 ; i++){
+        for(int i = 0; i<20 ; i++){
             if(tab[i].total_blesse_grave > max){
                 max = tab[i].total_blesse_grave;
                 annee_max = i;
