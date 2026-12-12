@@ -36,6 +36,10 @@ int main(int argc, char *argv[]){
             do{
                 printf("\nVoulez-vous observer une autre annee ?\n1 : Oui\n0 : Non\n");
                 verif = scanf("%d", &continuer);
+                if(verif == EOF){
+                    continuer = 0;
+                    break;
+                }
                 vide_buffer();
                 if(verif != 1 || (continuer !=1 && continuer != 0)){
                     couleur("31");//ROUGE
@@ -62,6 +66,10 @@ int main(int argc, char *argv[]){
                 couleur("0");
                 printf("1 : Oui\n0 : Non\n");
                 verif = scanf("%d",&continuer);
+                if(verif == EOF){
+                    continuer = 0;
+                    break;
+                }
                 vide_buffer();
                 if(verif!=1 || (continuer > 1 || continuer < 0)){
                     couleur("31");
@@ -98,6 +106,10 @@ int main(int argc, char *argv[]){
                 do{
                     printf("\nVoulez-vous observer un autre accident ?\n1 : Oui\n0 : Non\n");
                     verif = scanf("%d", &continuer);
+                    if(verif == EOF){
+                        continuer = 0;
+                        break;
+                    }
                     vide_buffer();
                     if(verif != 1 || (continuer !=1 && continuer != 0)){
                         couleur("31"); //ROUGE
